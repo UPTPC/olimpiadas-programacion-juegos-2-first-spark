@@ -1,0 +1,18 @@
+# Godot 4+ cache e identificadores locales
+.godot/
+*.uid
+
+# Módulos de prueba y desarrollo local
+local_dev_mod/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Binarios y exportaciones locales
+build/
+exports/
+*.exe
+*.pck
+*.apk

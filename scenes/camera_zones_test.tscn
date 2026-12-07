@@ -1,0 +1,134 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/camera_zones_test.gd" id="1_test_script"]
+[ext_resource type="Script" path="res://scripts/zone_camera_controller.gd" id="2_cam_controller"]
+[ext_resource type="Script" path="res://scripts/camera_zone.gd" id="3_cam_zone"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/acaro_escoria.tscn" id="5_acaro_scene"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_hud_scene"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="8_pause_scene"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sala_inicial"]
+size = Vector2(840, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tunel"]
+size = Vector2(920, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sala_combate"]
+size = Vector2(1160, 660)
+
+[node name="CameraZonesTest" type="Node2D"]
+script = ExtResource("1_test_script")
+
+[node name="BackgroundCanvas" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="VoidColor" type="ColorRect" parent="BackgroundCanvas"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.08, 1)
+
+[node name="ArenaFloor" type="Node2D" parent="."]
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(-180, 0)
+
+[node name="CameraZones" type="Node2D" parent="."]
+
+[node name="SalaInicialZone" type="Area2D" parent="CameraZones"]
+collision_layer = 1
+collision_mask = 1
+monitoring = true
+monitorable = true
+script = ExtResource("3_cam_zone")
+zone_name = "1. Sala Inicial"
+mode = 0
+zone_priority = 1
+target_zoom = Vector2(1, 1)
+auto_fit_to_room_bounds = false
+room_bounds_size = Vector2(840, 520)
+frame_padding_px = Vector2(96, 96)
+position_lerp_speed = 6.5
+zoom_lerp_speed = 5.5
+draw_debug_bounds = true
+debug_color = Color(0.98, 0.8, 0.08, 0.4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraZones/SalaInicialZone"]
+shape = SubResource("RectangleShape2D_sala_inicial")
+
+[node name="TunelZone" type="Area2D" parent="CameraZones"]
+position = Vector2(880, 0)
+collision_layer = 1
+collision_mask = 1
+monitoring = true
+monitorable = true
+script = ExtResource("3_cam_zone")
+zone_name = "2. Túnel"
+mode = 1
+zone_priority = 2
+target_zoom = Vector2(1.18, 1.18)
+auto_fit_to_room_bounds = false
+room_bounds_size = Vector2(920, 144)
+clamp_follow_to_bounds = false
+position_lerp_speed = 7.0
+zoom_lerp_speed = 5.5
+draw_debug_bounds = true
+debug_color = Color(0.22, 0.74, 0.98, 0.4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraZones/TunelZone"]
+shape = SubResource("RectangleShape2D_tunel")
+
+[node name="SalaCombateZone" type="Area2D" parent="CameraZones"]
+position = Vector2(1920, 0)
+collision_layer = 1
+collision_mask = 1
+monitoring = true
+monitorable = true
+script = ExtResource("3_cam_zone")
+zone_name = "3. Sala de Combate"
+mode = 2
+zone_priority = 3
+target_zoom = Vector2(0.96, 0.96)
+auto_fit_to_room_bounds = true
+room_bounds_size = Vector2(1160, 660)
+frame_padding_px = Vector2(110, 96)
+room_player_bias = 0.0
+position_lerp_speed = 6.0
+zoom_lerp_speed = 5.0
+draw_debug_bounds = true
+debug_color = Color(0.95, 0.25, 0.42, 0.45)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraZones/SalaCombateZone"]
+shape = SubResource("RectangleShape2D_sala_combate")
+
+[node name="ZoneCameraController" type="Camera2D" parent="."]
+script = ExtResource("2_cam_controller")
+target_player_path = NodePath("../WorldYSort/Player")
+initial_zone_path = NodePath("../CameraZones/SalaInicialZone")
+default_zoom = Vector2(1, 1)
+default_tunnel_zoom = Vector2(1.18, 1.18)
+default_position_smooth_speed = 6.5
+default_zoom_smooth_speed = 5.5
+
+[node name="WorldYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="WorldYSort" instance=ExtResource("4_player_scene")]
+position = Vector2(-180, 0)
+
+[node name="Acaro1" parent="WorldYSort" instance=ExtResource("5_acaro_scene")]
+position = Vector2(1820, -140)
+
+[node name="Acaro2" parent="WorldYSort" instance=ExtResource("5_acaro_scene")]
+position = Vector2(1860, 140)
+
+[node name="Acaro3" parent="WorldYSort" instance=ExtResource("5_acaro_scene")]
+position = Vector2(2120, -110)
+
+[node name="Acaro4" parent="WorldYSort" instance=ExtResource("5_acaro_scene")]
+position = Vector2(2180, 90)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud_scene")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_pause_scene")]

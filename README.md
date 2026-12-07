@@ -16,7 +16,7 @@ First Spark
 - Oswer Garcia (@Oveking) [Verificador / QA (Pruebas)]
 
 # Descripción del Proyecto
-Juego con tematica de masmorra 2d
+Videojuego roguelike de mazmorras 2D/3D-perspectiva en Godot 4 basado en los cuatro estados de la materia: Sólido, Líquido, Gaseoso y Plasma
 
 # Despliegue
 - **Repositorio oficial:** https://github.com/UPTPC/olimpiadas-programacion-juegos-2-first-spark
@@ -25,7 +25,10 @@ Juego con tematica de masmorra 2d
 - **URL de despliegue en vivo:** *(Colocar aquí el enlace del despliegue cuando esté disponible)*
 
 # Tecnologia Utilizada
-- *(Indicar lenguajes, frameworks, bases de datos y herramientas utilizadas por el equipo)*
+* **Motor:** Godot Engine 4.7.2
+* **Lenguajes:** GDScript y GLSL (Shaders elementales)
+* **Arte y Modelado:** Pixel Art / Sprites 2D (`.png`) y modelos 3D (`.glb`)
+* **Control de Versiones:** Git y GitHub (flujo `avance` -> `main`)
 
 ---
 

@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bhnnnnwxa1piy" path="res://scripts/golem_solido.gd" id="1_golem_base"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body_hurtbox"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slam_area"]
+radius = 68.0
+
+[node name="GolemSolido" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_golem_base")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.45)
+polygon = PackedVector2Array(-24, 0, -17, -8, 0, -11, 17, -8, 24, 0, 17, 8, 0, 11, -17, 8)
+
+[node name="AttackPivot" type="Node2D" parent="."]
+
+[node name="TelegraphZone" type="Polygon2D" parent="AttackPivot"]
+visible = false
+position = Vector2(46, 0)
+color = Color(1, 0.56, 0.14, 0.35)
+polygon = PackedVector2Array(-68, 0, -48, -48, 0, -68, 48, -48, 68, 0, 48, 48, 0, 68, -48, 48)
+
+[node name="AttackHitbox" type="Area2D" parent="AttackPivot"]
+position = Vector2(46, 0)
+collision_layer = 0
+collision_mask = 1
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPivot/AttackHitbox"]
+shape = SubResource("CircleShape2D_slam_area")
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="BasaltBody" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.23, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-21, -4, 21, -4, 26, -24, 24, -48, 15, -64, -15, -64, -24, -48, -26, -24)
+
+[node name="LeftShoulder" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.17, 0.19, 0.24, 1)
+polygon = PackedVector2Array(-29, -20, -15, -20, -13, -56, -27, -50)
+
+[node name="RightShoulder" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.17, 0.19, 0.24, 1)
+polygon = PackedVector2Array(15, -20, 29, -20, 27, -50, 13, -56)
+
+[node name="HeadBlock" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.31, 0.34, 0.4, 1)
+polygon = PackedVector2Array(-11, -60, 11, -60, 8, -71, -8, -71)
+
+[node name="AmberCracks" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.94, 0.58, 0.14, 0.92)
+polygon = PackedVector2Array(-14, -48, -4, -38, -12, -20, -8, -20, 0, -34, 9, -18, 13, -18, 4, -37, 14, -48, 10, -50, 0, -40, -10, -50)
+
+[node name="AmberCore" type="Polygon2D" parent="BodyVisual"]
+color = Color(1, 0.72, 0.18, 1)
+polygon = PackedVector2Array(0, -47, 10, -35, 0, -23, -10, -35)
+
+[node name="Visor" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -52)
+color = Color(1, 0.45, 0.14, 1)
+polygon = PackedVector2Array(-7, -3, 7, -3, 5, 3, -5, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_feet")
+
+[node name="BodyHitbox" type="Area2D" parent="." groups=["golem_body_hitbox"]]
+position = Vector2(0, -36)
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+monitorable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyHitbox"]
+shape = SubResource("CircleShape2D_body_hurtbox")

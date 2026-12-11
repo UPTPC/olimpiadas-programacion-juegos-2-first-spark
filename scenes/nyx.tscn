@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://csyiegiadxlq7"]
+
+[ext_resource type="Script" uid="uid://ctgceti6lncpl" path="res://scripts/nyx.gd" id="1_nyx_base"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 13.0
+
+[node name="Nyx" type="CharacterBody2D" unique_id=400692137]
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_nyx_base")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=481255746]
+color = Color(0, 0, 0, 0.38)
+polygon = PackedVector2Array(-13, 0, -9, -4, 0, -6, 9, -4, 13, 0, 9, 4, 0, 6, -9, 4)
+
+[node name="AimRig" type="Node2D" parent="." unique_id=611306544]
+position = Vector2(0, -24)
+
+[node name="AimTelegraphBeam" type="Polygon2D" parent="AimRig" unique_id=830756212]
+visible = false
+color = Color(0.2, 0.94, 1, 0.45)
+polygon = PackedVector2Array(16, -2, 320, -1, 320, 1, 16, 2)
+
+[node name="AimMuzzleFlash" type="Polygon2D" parent="AimRig" unique_id=1898968319]
+visible = false
+position = Vector2(18, 0)
+color = Color(0.45, 0.98, 1, 0.95)
+polygon = PackedVector2Array(0, -8, 10, 0, 0, 8, -6, 0)
+
+[node name="BodyVisual" type="Node2D" parent="." unique_id=1608882673]
+
+[node name="OuterRhombus" type="Polygon2D" parent="BodyVisual" unique_id=1148081047]
+color = Color(0.11, 0.06, 0.2, 1)
+polygon = PackedVector2Array(0, -52, 17, -28, 0, -4, -17, -28)
+
+[node name="InnerTriangle" type="Polygon2D" parent="BodyVisual" unique_id=1423951642]
+color = Color(0.24, 0.11, 0.42, 1)
+polygon = PackedVector2Array(0, -46, 11, -24, -11, -24)
+
+[node name="LeftWingShard" type="Polygon2D" parent="BodyVisual" unique_id=319174115]
+color = Color(0.14, 0.78, 0.96, 0.88)
+polygon = PackedVector2Array(-24, -34, -17, -40, -19, -23)
+
+[node name="RightWingShard" type="Polygon2D" parent="BodyVisual" unique_id=2121807370]
+color = Color(0.14, 0.78, 0.96, 0.88)
+polygon = PackedVector2Array(24, -34, 19, -23, 17, -40)
+
+[node name="CyanCore" type="Polygon2D" parent="BodyVisual" unique_id=376426091]
+color = Color(0.18, 0.92, 1, 1)
+polygon = PackedVector2Array(0, -37, 6, -29, 0, -21, -6, -29)
+
+[node name="CyanVisor" type="Polygon2D" parent="BodyVisual" unique_id=523865482]
+position = Vector2(0, -41)
+color = Color(0.52, 0.98, 1, 1)
+polygon = PackedVector2Array(-5, -2, 5, -2, 3, 2, -3, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1950811232]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_feet")

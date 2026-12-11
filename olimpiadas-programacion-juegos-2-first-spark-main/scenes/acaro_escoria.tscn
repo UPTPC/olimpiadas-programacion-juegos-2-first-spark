@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/acaro_escoria.gd" id="1_acaro"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_acaro"]
+radius = 10.0
+
+[node name="AcaroEscoria" type="CharacterBody2D"]
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_acaro")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.38)
+polygon = PackedVector2Array(-11, 0, -7, -4, 0, -5, 7, -4, 11, 0, 7, 4, 0, 5, -7, 4)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="Legs" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.18, 0.14, 0.22, 1)
+polygon = PackedVector2Array(-14, -2, -8, -10, 8, -10, 14, -2, 10, -14, -10, -14)
+
+[node name="Carapace" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.28, 0.18, 0.34, 1)
+polygon = PackedVector2Array(-10, -4, 10, -4, 12, -14, 5, -22, -5, -22, -12, -14)
+
+[node name="DorsalSpot" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -14)
+color = Color(0.75, 0.22, 0.95, 1)
+polygon = PackedVector2Array(0, -5, 5, 0, 0, 5, -5, 0)
+
+[node name="Mandibles" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -10)
+color = Color(0.95, 0.22, 0.35, 1)
+polygon = PackedVector2Array(0, -4, 7, -2, 4, 0, 7, 2, 0, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_acaro")

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b507pw1jxwdum" path="res://scripts/esqueleto_hierro.gd" id="1_esqueleto_base"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 13.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thrust"]
+size = Vector2(54, 24)
+
+[node name="EsqueletoHierro" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_esqueleto_base")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.42)
+polygon = PackedVector2Array(-14, 0, -10, -5, 0, -7, 10, -5, 14, 0, 10, 5, 0, 7, -10, 5)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="LegsGeom" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.46, 0.5, 0.58, 1)
+polygon = PackedVector2Array(-9, -2, -5, -2, -4, -18, 4, -18, 5, -2, 9, -2, 7, -22, -7, -22)
+
+[node name="TorsoPlate" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.68, 0.73, 0.8, 1)
+polygon = PackedVector2Array(-12, -18, 12, -18, 15, -36, -15, -36)
+
+[node name="RibSlits" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.18, 0.22, 0.28, 1)
+polygon = PackedVector2Array(-8, -23, 8, -23, 8, -26, -8, -26, -8, -29, 8, -29, 8, -32, -8, -32)
+
+[node name="SkullHelm" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.77, 0.81, 0.87, 1)
+polygon = PackedVector2Array(-9, -36, 9, -36, 10, -47, 0, -53, -10, -47)
+
+[node name="EyeVisor" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -43)
+color = Color(0.24, 0.82, 1, 1)
+polygon = PackedVector2Array(-6, -2, 6, -2, 5, 2, -5, 2)
+
+[node name="WeaponRig" type="Node2D" parent="."]
+position = Vector2(0, -22)
+
+[node name="ThrustTelegraph" type="Polygon2D" parent="WeaponRig"]
+visible = false
+color = Color(1, 0.32, 0.24, 0.42)
+polygon = PackedVector2Array(8, -9, 64, -4, 74, 0, 64, 4, 8, 9)
+
+[node name="IronSword" type="Polygon2D" parent="WeaponRig"]
+position = Vector2(4, -10)
+color = Color(0.86, 0.9, 0.96, 1)
+polygon = PackedVector2Array(0, -3, 30, -3, 38, 0, 30, 3, 0, 3, 0, 7, -3, 7, -3, -7, 0, -7)
+
+[node name="IronShield" type="Polygon2D" parent="WeaponRig"]
+position = Vector2(15, 5)
+color = Color(0.32, 0.37, 0.46, 1)
+polygon = PackedVector2Array(-4, -13, 4, -13, 4, 13, -4, 13)
+
+[node name="ShieldRim" type="Polygon2D" parent="WeaponRig/IronShield"]
+color = Color(0.32, 0.74, 0.96, 0.85)
+polygon = PackedVector2Array(2, -13, 5, -13, 5, 13, 2, 13)
+
+[node name="ThrustHitbox" type="Area2D" parent="WeaponRig"]
+position = Vector2(36, 0)
+collision_layer = 0
+collision_mask = 1
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponRig/ThrustHitbox"]
+shape = SubResource("RectangleShape2D_thrust")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_feet")

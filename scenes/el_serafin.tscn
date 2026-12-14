@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/el_serafin.gd" id="1_el_serafin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_throne_base"]
+size = Vector2(96, 52)
+
+[node name="ElSerafin" type="CharacterBody2D"]
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_el_serafin")
+
+[node name="ThroneShadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.48)
+polygon = PackedVector2Array(-64, 18, 64, 18, 72, -8, -72, -8)
+
+[node name="ThroneVisual" type="Node2D" parent="."]
+
+[node name="ThroneBack" type="Polygon2D" parent="ThroneVisual"]
+color = Color(0.14, 0.12, 0.22, 1)
+polygon = PackedVector2Array(-48, -8, 48, -8, 42, -118, 0, -136, -42, -118)
+
+[node name="ThroneTrim" type="Polygon2D" parent="ThroneVisual"]
+color = Color(0.76, 0.62, 0.26, 0.92)
+polygon = PackedVector2Array(-40, -18, 40, -18, 34, -110, 0, -124, -34, -110)
+
+[node name="ThroneInnerBack" type="Polygon2D" parent="ThroneVisual"]
+color = Color(0.24, 0.11, 0.22, 1)
+polygon = PackedVector2Array(-33, -20, 33, -20, 27, -104, 0, -116, -27, -104)
+
+[node name="ThroneSeat" type="Polygon2D" parent="ThroneVisual"]
+color = Color(0.2, 0.16, 0.28, 1)
+polygon = PackedVector2Array(-54, 12, 54, 12, 48, -22, -48, -22)
+
+[node name="ArmrestLeft" type="Polygon2D" parent="ThroneVisual"]
+color = Color(0.26, 0.22, 0.36, 1)
+polygon = PackedVector2Array(-56, 8, -36, 8, -36, -34, -56, -34)
+
+[node name="ArmrestRight" type="Polygon2D" parent="ThroneVisual"]
+color = Color(0.26, 0.22, 0.36, 1)
+polygon = PackedVector2Array(36, 8, 56, 8, 56, -34, 36, -34)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="WingsLeft" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(-18, -58)
+color = Color(0.72, 0.78, 0.92, 0.78)
+polygon = PackedVector2Array(0, 0, -48, -36, -62, -4, -44, 24, -10, 14)
+
+[node name="WingsRight" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(18, -58)
+color = Color(0.72, 0.78, 0.92, 0.78)
+polygon = PackedVector2Array(0, 0, 48, -36, 62, -4, 44, 24, 10, 14)
+
+[node name="SeatedRobe" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.12, 0.11, 0.2, 1)
+polygon = PackedVector2Array(-26, 8, 26, 8, 22, -26, -22, -26)
+
+[node name="TorsoArmor" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.84, 0.86, 0.94, 1)
+polygon = PackedVector2Array(-20, -24, 20, -24, 24, -64, 0, -70, -24, -64)
+
+[node name="ShoulderLeft" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.82, 0.68, 0.3, 1)
+polygon = PackedVector2Array(-32, -46, -16, -48, -16, -66, -30, -62)
+
+[node name="ShoulderRight" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.82, 0.68, 0.3, 1)
+polygon = PackedVector2Array(16, -48, 32, -46, 30, -62, 16, -66)
+
+[node name="CoreEmblem" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -46)
+color = Color(0.86, 0.62, 1, 0.92)
+polygon = PackedVector2Array(0, -11, 8, 0, 0, 11, -8, 0)
+
+[node name="Head" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.92, 0.94, 0.99, 1)
+polygon = PackedVector2Array(-11, -68, 11, -68, 12, -86, 0, -92, -12, -86)
+
+[node name="Visor" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.38, 0.88, 1, 0.95)
+polygon = PackedVector2Array(-8, -77, 8, -77, 6, -81, -6, -81)
+
+[node name="Halo" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -98)
+color = Color(0.95, 0.82, 0.35, 0.88)
+polygon = PackedVector2Array(-18, -3, 0, -7, 18, -3, 22, 0, 18, 3, 0, 7, -18, 3, -22, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_throne_base")

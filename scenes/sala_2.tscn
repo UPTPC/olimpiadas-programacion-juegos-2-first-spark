@@ -1,0 +1,461 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/golem_solido.tscn" id="2_golem_scene"]
+[ext_resource type="PackedScene" path="res://scenes/acaro_escoria.tscn" id="3_acaro_scene"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1440, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(48, 920)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar_base"]
+size = Vector2(56, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door_blocker"]
+size = Vector2(120, 36)
+
+[node name="Sala2" type="Node2D"]
+
+[node name="BackgroundVoid" type="ColorRect" parent="."]
+offset_left = -600.0
+offset_top = -500.0
+offset_right = 1880.0
+offset_bottom = 1300.0
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.08, 1)
+
+[node name="ArenaFloor" type="Node2D" parent="."]
+
+[node name="FloorBase" type="Polygon2D" parent="ArenaFloor"]
+color = Color(0.09, 0.11, 0.19, 1)
+polygon = PackedVector2Array(-40, -40, 1320, -40, 1320, 820, -40, 820)
+
+[node name="FloorInnerSanctum" type="Polygon2D" parent="ArenaFloor"]
+color = Color(0.12, 0.14, 0.24, 1)
+polygon = PackedVector2Array(80, 60, 1200, 60, 1200, 720, 80, 720)
+
+[node name="PrismSanctumDiamond" type="Polygon2D" parent="ArenaFloor"]
+position = Vector2(640, 390)
+color = Color(0.22, 0.15, 0.36, 1)
+polygon = PackedVector2Array(0, -180, 260, 0, 0, 180, -260, 0)
+
+[node name="PrismSanctumCore" type="Polygon2D" parent="ArenaFloor"]
+position = Vector2(640, 390)
+color = Color(0.14, 0.18, 0.32, 1)
+polygon = PackedVector2Array(0, -110, 160, 0, 0, 110, -160, 0)
+
+[node name="RoomTitleFloor" type="Label" parent="ArenaFloor"]
+offset_left = 440.0
+offset_top = 75.0
+offset_right = 840.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.65, 0.78, 1, 0.65)
+theme_override_font_sizes/font_size = 15
+text = "CÁMARA SELLADA II // SANTUARIO DEL PRISMA"
+horizontal_alignment = 1
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="NorthWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(640, -16)
+
+[node name="WallFrontFace" type="Polygon2D" parent="Walls/NorthWall"]
+color = Color(0.17, 0.2, 0.32, 1)
+polygon = PackedVector2Array(-700, -24, 700, -24, 700, 24, -700, 24)
+
+[node name="WallTopFace" type="Polygon2D" parent="Walls/NorthWall"]
+color = Color(0.26, 0.3, 0.45, 1)
+polygon = PackedVector2Array(-700, -64, 700, -64, 700, -24, -700, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWall"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="SouthWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(640, 804)
+
+[node name="WallFrontFace" type="Polygon2D" parent="Walls/SouthWall"]
+color = Color(0.16, 0.18, 0.29, 1)
+polygon = PackedVector2Array(-700, -24, 700, -24, 700, 24, -700, 24)
+
+[node name="WallTopFace" type="Polygon2D" parent="Walls/SouthWall"]
+color = Color(0.24, 0.28, 0.42, 1)
+polygon = PackedVector2Array(-700, -56, 700, -56, 700, -24, -700, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWall"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WestWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-24, 390)
+
+[node name="WallTopFace" type="Polygon2D" parent="Walls/WestWall"]
+color = Color(0.24, 0.27, 0.41, 1)
+polygon = PackedVector2Array(-24, -460, 24, -460, 24, 460, -24, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWall"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="EastWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(1304, 390)
+
+[node name="WallTopFace" type="Polygon2D" parent="Walls/EastWall"]
+color = Color(0.24, 0.27, 0.41, 1)
+polygon = PackedVector2Array(-24, -460, 24, -460, 24, 460, -24, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastWall"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="PuertaSellada" type="Node2D" parent="." groups=["sealed_door"]]
+position = Vector2(640, 28)
+
+[node name="DoorFrame" type="Polygon2D" parent="PuertaSellada"]
+color = Color(0.32, 0.28, 0.46, 1)
+polygon = PackedVector2Array(-68, 4, -68, -68, 68, -68, 68, 4, 52, 4, 52, -52, -52, -52, -52, 4)
+
+[node name="SealBarrier" type="Polygon2D" parent="PuertaSellada"]
+color = Color(0.92, 0.18, 0.35, 0.72)
+polygon = PackedVector2Array(-52, 4, -52, -52, 52, -52, 52, 4)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="PuertaSellada"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaSellada/DoorBlocker"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_door_blocker")
+
+[node name="DoorStatusLabel" type="Label" parent="PuertaSellada"]
+offset_left = -180.0
+offset_top = -92.0
+offset_right = 180.0
+offset_bottom = -68.0
+theme_override_colors/font_color = Color(1, 0.55, 0.68, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "SELLO ARCANO II (Derrota al Golem Guardián)"
+horizontal_alignment = 1
+
+[node name="WorldYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="WorldYSort" instance=ExtResource("1_player_scene")]
+position = Vector2(640, 660)
+next_room_scene = "res://scenes/main.tscn"
+
+[node name="GolemGuardia1" parent="WorldYSort" instance=ExtResource("2_golem_scene")]
+position = Vector2(440, 240)
+drops_room_key = false
+
+[node name="GolemGuardiaJefe" parent="WorldYSort" instance=ExtResource("2_golem_scene")]
+position = Vector2(840, 240)
+max_health = 200.0
+drops_room_key = true
+
+[node name="Acaro1" parent="WorldYSort" instance=ExtResource("3_acaro_scene")]
+position = Vector2(260, 380)
+
+[node name="Acaro2" parent="WorldYSort" instance=ExtResource("3_acaro_scene")]
+position = Vector2(320, 440)
+
+[node name="Acaro3" parent="WorldYSort" instance=ExtResource("3_acaro_scene")]
+position = Vector2(600, 360)
+
+[node name="Acaro4" parent="WorldYSort" instance=ExtResource("3_acaro_scene")]
+position = Vector2(680, 360)
+
+[node name="Acaro5" parent="WorldYSort" instance=ExtResource("3_acaro_scene")]
+position = Vector2(960, 440)
+
+[node name="Acaro6" parent="WorldYSort" instance=ExtResource("3_acaro_scene")]
+position = Vector2(1020, 380)
+
+[node name="PilarNorte" type="StaticBody2D" parent="WorldYSort"]
+position = Vector2(640, 250)
+
+[node name="Shadow" type="Polygon2D" parent="WorldYSort/PilarNorte"]
+color = Color(0, 0, 0, 0.4)
+polygon = PackedVector2Array(-34, 4, 34, 4, 42, -16, -26, -16)
+
+[node name="FrontFace" type="Polygon2D" parent="WorldYSort/PilarNorte"]
+color = Color(0.2, 0.22, 0.34, 1)
+polygon = PackedVector2Array(-28, 0, 28, 0, 28, -84, -28, -84)
+
+[node name="RuneStrip" type="Polygon2D" parent="WorldYSort/PilarNorte"]
+color = Color(0.22, 0.62, 1, 0.85)
+polygon = PackedVector2Array(-4, -16, 4, -16, 4, -70, -4, -70)
+
+[node name="TopFace" type="Polygon2D" parent="WorldYSort/PilarNorte"]
+color = Color(0.32, 0.36, 0.5, 1)
+polygon = PackedVector2Array(-28, -84, 28, -84, 28, -110, -28, -110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldYSort/PilarNorte"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_pillar_base")
+
+[node name="PilarOeste" type="StaticBody2D" parent="WorldYSort"]
+position = Vector2(360, 430)
+
+[node name="Shadow" type="Polygon2D" parent="WorldYSort/PilarOeste"]
+color = Color(0, 0, 0, 0.4)
+polygon = PackedVector2Array(-34, 4, 34, 4, 42, -16, -26, -16)
+
+[node name="FrontFace" type="Polygon2D" parent="WorldYSort/PilarOeste"]
+color = Color(0.2, 0.22, 0.34, 1)
+polygon = PackedVector2Array(-28, 0, 28, 0, 28, -84, -28, -84)
+
+[node name="RuneStrip" type="Polygon2D" parent="WorldYSort/PilarOeste"]
+color = Color(1, 0.22, 0.38, 0.85)
+polygon = PackedVector2Array(-4, -16, 4, -16, 4, -70, -4, -70)
+
+[node name="TopFace" type="Polygon2D" parent="WorldYSort/PilarOeste"]
+color = Color(0.32, 0.36, 0.5, 1)
+polygon = PackedVector2Array(-28, -84, 28, -84, 28, -110, -28, -110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldYSort/PilarOeste"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_pillar_base")
+
+[node name="PilarEste" type="StaticBody2D" parent="WorldYSort"]
+position = Vector2(920, 430)
+
+[node name="Shadow" type="Polygon2D" parent="WorldYSort/PilarEste"]
+color = Color(0, 0, 0, 0.4)
+polygon = PackedVector2Array(-34, 4, 34, 4, 42, -16, -26, -16)
+
+[node name="FrontFace" type="Polygon2D" parent="WorldYSort/PilarEste"]
+color = Color(0.2, 0.22, 0.34, 1)
+polygon = PackedVector2Array(-28, 0, 28, 0, 28, -84, -28, -84)
+
+[node name="RuneStrip" type="Polygon2D" parent="WorldYSort/PilarEste"]
+color = Color(0.22, 0.62, 1, 0.85)
+polygon = PackedVector2Array(-4, -16, 4, -16, 4, -70, -4, -70)
+
+[node name="TopFace" type="Polygon2D" parent="WorldYSort/PilarEste"]
+color = Color(0.32, 0.36, 0.5, 1)
+polygon = PackedVector2Array(-28, -84, 28, -84, 28, -110, -28, -110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldYSort/PilarEste"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_pillar_base")
+
+[node name="PilarSur" type="StaticBody2D" parent="WorldYSort"]
+position = Vector2(640, 540)
+
+[node name="Shadow" type="Polygon2D" parent="WorldYSort/PilarSur"]
+color = Color(0, 0, 0, 0.4)
+polygon = PackedVector2Array(-34, 4, 34, 4, 42, -16, -26, -16)
+
+[node name="FrontFace" type="Polygon2D" parent="WorldYSort/PilarSur"]
+color = Color(0.2, 0.22, 0.34, 1)
+polygon = PackedVector2Array(-28, 0, 28, 0, 28, -84, -28, -84)
+
+[node name="RuneStrip" type="Polygon2D" parent="WorldYSort/PilarSur"]
+color = Color(1, 0.22, 0.38, 0.85)
+polygon = PackedVector2Array(-4, -16, 4, -16, 4, -70, -4, -70)
+
+[node name="TopFace" type="Polygon2D" parent="WorldYSort/PilarSur"]
+color = Color(0.32, 0.36, 0.5, 1)
+polygon = PackedVector2Array(-28, -84, 28, -84, 28, -110, -28, -110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldYSort/PilarSur"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_pillar_base")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud_script")
+
+[node name="MarginContainer" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 360.0
+offset_bottom = 220.0
+
+[node name="PanelBack" type="ColorRect" parent="HUD/MarginContainer"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 192.0
+color = Color(0.05, 0.06, 0.11, 0.85)
+
+[node name="HPLabel" type="Label" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 270.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.86, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "VIDA (RYM): 100 / 100"
+
+[node name="HealthBarBack" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 24.0
+offset_right = 254.0
+offset_bottom = 36.0
+color = Color(0.14, 0.15, 0.22, 1)
+
+[node name="HealthDamageTrail" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 24.0
+offset_right = 254.0
+offset_bottom = 36.0
+color = Color(0.95, 0.75, 0.25, 0.9)
+
+[node name="HealthFill" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 24.0
+offset_right = 254.0
+offset_bottom = 36.0
+color = Color(0.9, 0.2, 0.36, 1)
+
+[node name="StaminaLabel" type="Label" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 40.0
+offset_right = 270.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.75, 0.98, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+text = "ESTAMINA: 100 / 100"
+
+[node name="StaminaBarBack" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 58.0
+offset_right = 254.0
+offset_bottom = 68.0
+color = Color(0.14, 0.15, 0.22, 1)
+
+[node name="StaminaFill" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 58.0
+offset_right = 254.0
+offset_bottom = 68.0
+color = Color(0.22, 0.9, 0.55, 1)
+
+[node name="MananitaLabel" type="Label" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 72.0
+offset_right = 270.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.86, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "MANANITA: 40 / 100"
+
+[node name="MananitaBarBack" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 90.0
+offset_right = 254.0
+offset_bottom = 100.0
+color = Color(0.14, 0.15, 0.22, 1)
+
+[node name="MananitaFill" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 90.0
+offset_right = 254.0
+offset_bottom = 100.0
+color = Color(0.65, 0.28, 0.98, 1)
+
+[node name="SkillsHeader" type="Label" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 108.0
+offset_right = 286.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(0.75, 0.85, 0.98, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "[Q] Destello Negro  [E] Onda Prisma    [F] Ulti Eclipse"
+
+[node name="Skill1Back" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 128.0
+offset_right = 96.0
+offset_bottom = 138.0
+color = Color(0.14, 0.15, 0.22, 1)
+
+[node name="Skill1Fill" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 128.0
+offset_right = 96.0
+offset_bottom = 138.0
+color = Color(1, 0.25, 0.45, 1)
+
+[node name="Skill2Back" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 128.0
+offset_right = 190.0
+offset_bottom = 138.0
+color = Color(0.14, 0.15, 0.22, 1)
+
+[node name="Skill2Fill" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 128.0
+offset_right = 190.0
+offset_bottom = 138.0
+color = Color(0.22, 0.62, 1, 1)
+
+[node name="Skill3Back" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 128.0
+offset_right = 284.0
+offset_bottom = 138.0
+color = Color(0.14, 0.15, 0.22, 1)
+
+[node name="Skill3Fill" type="ColorRect" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 128.0
+offset_right = 284.0
+offset_bottom = 138.0
+color = Color(0.75, 0.28, 1, 1)
+
+[node name="KeyStatusLabel" type="Label" parent="HUD/MarginContainer/PanelBack"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 148.0
+offset_right = 290.0
+offset_bottom = 182.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "LLAVE DEL SELLO: PENDIENTE"
+
+[node name="ControlsHelp" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 686.0
+offset_right = 1240.0
+offset_bottom = 714.0
+theme_override_colors/font_color = Color(0.72, 0.78, 0.9, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "[WASD] Mover | [Espacio] Dash (2x) | [Click Izq / J] K-Setsúna | [Q / Click Der] Destello Negro | [E] Onda Prisma | [F] Ulti Eclipse | [R] Reiniciar"
+
+[node name="StatusBanner" type="ColorRect" parent="HUD"]
+visible = false
+offset_left = 340.0
+offset_top = 290.0
+offset_right = 940.0
+offset_bottom = 410.0
+color = Color(0.18, 0.04, 0.07, 0.88)
+
+[node name="StatusLabel" type="Label" parent="HUD/StatusBanner"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "LA CAÍDA DEL CENTINELA"
+horizontal_alignment = 1
+vertical_alignment = 1

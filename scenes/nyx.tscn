@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/nyx.gd" id="1_nyx_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nyx_body"]
+radius = 16.0
+
+[node name="Nyx" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_nyx_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_nyx_body")
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="LanternLight" type="PointLight2D" parent="."]
+position = Vector2(0, -14)
+color = Color(0.18, 1, 0.58, 1)
+energy = 1.55
+blend_mode = 0
+texture_scale = 2.6

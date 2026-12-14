@@ -1,0 +1,95 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/piso_4_plasma.gd" id="1_piso4_script"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/el_serafin.tscn" id="3_serafin_scene"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud_scene"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="5_pause_scene"]
+[ext_resource type="Script" path="res://scripts/zone_camera_controller.gd" id="6_cam_controller"]
+[ext_resource type="Script" path="res://scripts/camera_zone.gd" id="7_cam_zone"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pasillo_p4"]
+size = Vector2(256, 5600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_p4"]
+size = Vector2(3360, 2640)
+
+[node name="Piso4Plasma" type="Node2D"]
+script = ExtResource("1_piso4_script")
+
+[node name="BackgroundCanvas" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="VoidColor" type="ColorRect" parent="BackgroundCanvas"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.08, 1)
+
+[node name="ArenaFloor" type="Node2D" parent="."]
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+
+[node name="CameraZones" type="Node2D" parent="."]
+
+[node name="PasilloPlasmaZone" type="Area2D" parent="CameraZones"]
+position = Vector2(0, -2680)
+collision_layer = 1
+collision_mask = 1
+monitoring = true
+monitorable = true
+script = ExtResource("7_cam_zone")
+zone_name = "Pasillo Largo de Plasma"
+mode = 1
+zone_priority = 2
+target_zoom = Vector2(1.18, 1.18)
+auto_fit_to_room_bounds = false
+room_bounds_size = Vector2(256, 5600)
+clamp_follow_to_bounds = false
+position_lerp_speed = 7.0
+zoom_lerp_speed = 5.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraZones/PasilloPlasmaZone"]
+shape = SubResource("RectangleShape2D_pasillo_p4")
+
+[node name="ArenaSerafinZone" type="Area2D" parent="CameraZones"]
+position = Vector2(0, -6800)
+collision_layer = 1
+collision_mask = 1
+monitoring = true
+monitorable = true
+script = ExtResource("7_cam_zone")
+zone_name = "Arena de El Serafín"
+mode = 2
+zone_priority = 3
+target_zoom = Vector2(0.76, 0.76)
+auto_fit_to_room_bounds = false
+room_bounds_size = Vector2(3360, 2640)
+clamp_follow_to_bounds = true
+room_player_bias = 1.0
+position_lerp_speed = 6.0
+zoom_lerp_speed = 4.8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraZones/ArenaSerafinZone"]
+shape = SubResource("RectangleShape2D_arena_p4")
+
+[node name="ZoneCameraController" type="Camera2D" parent="."]
+script = ExtResource("6_cam_controller")
+target_player_path = NodePath("../WorldYSort/Player")
+initial_zone_path = NodePath("../CameraZones/PasilloPlasmaZone")
+default_zoom = Vector2(1, 1)
+default_tunnel_zoom = Vector2(1.18, 1.18)
+default_position_smooth_speed = 6.5
+default_zoom_smooth_speed = 5.0
+
+[node name="WorldYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="WorldYSort" instance=ExtResource("2_player_scene")]
+
+[node name="ElSerafin" parent="WorldYSort" instance=ExtResource("3_serafin_scene")]
+position = Vector2(0, -7820)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud_scene")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause_scene")]

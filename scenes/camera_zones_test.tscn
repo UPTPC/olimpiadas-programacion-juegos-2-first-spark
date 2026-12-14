@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/camera_zones_test.gd" id="1_test_script"]
 [ext_resource type="Script" path="res://scripts/zone_camera_controller.gd" id="2_cam_controller"]
 [ext_resource type="Script" path="res://scripts/camera_zone.gd" id="3_cam_zone"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player_scene"]
 [ext_resource type="PackedScene" path="res://scenes/acaro_escoria.tscn" id="5_acaro_scene"]
+[ext_resource type="PackedScene" path="res://scenes/golem_solido.tscn" id="6_golem_scene"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_hud_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="8_pause_scene"]
 
@@ -126,7 +127,7 @@ position = Vector2(1860, 140)
 [node name="Acaro3" parent="WorldYSort" instance=ExtResource("5_acaro_scene")]
 position = Vector2(2120, -110)
 
-[node name="Acaro4" parent="WorldYSort" instance=ExtResource("5_acaro_scene")]
+[node name="Golem1" parent="WorldYSort" instance=ExtResource("6_golem_scene")]
 position = Vector2(2180, 90)
 
 [node name="HUD" parent="." instance=ExtResource("7_hud_scene")]

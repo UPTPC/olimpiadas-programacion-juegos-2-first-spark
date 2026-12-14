@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/blue_liquid_mob.gd" id="1_blue_mob"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blue_mob"]
+radius = 16.0
+
+[node name="BlueLiquidMob" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_blue_mob")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.36)
+polygon = PackedVector2Array(-15, 4, -10, -2, 0, -4, 10, -2, 15, 4, 10, 9, -10, 9)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="LeftFin" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.16, 0.42, 0.72, 0.94)
+polygon = PackedVector2Array(-14, -36, -27, -28, -24, -12, -16, -20)
+
+[node name="RightFin" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.16, 0.42, 0.72, 0.94)
+polygon = PackedVector2Array(14, -36, 27, -28, 24, -12, 16, -20)
+
+[node name="HydroMantle" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.07, 0.16, 0.31, 0.98)
+polygon = PackedVector2Array(0, -6, -12, -16, -15, -36, -8, -46, 8, -46, 15, -36, 12, -16)
+
+[node name="ArmorPlate" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.15, 0.32, 0.56, 1)
+polygon = PackedVector2Array(0, -14, -11, -24, -12, -37, 0, -42, 12, -37, 11, -24)
+
+[node name="SentinelHelm" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.10, 0.22, 0.42, 1)
+polygon = PackedVector2Array(-9, -42, -11, -50, 0, -60, 11, -50, 9, -42)
+
+[node name="HelmCrest" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.28, 0.78, 0.98, 0.92)
+polygon = PackedVector2Array(-3, -48, 0, -59, 3, -48, 0, -45)
+
+[node name="Visor" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.55, 0.96, 1, 1)
+polygon = PackedVector2Array(-7, -46, 7, -46, 5, -43, -5, -43)
+
+[node name="CoreHalo" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.20, 0.78, 1, 0.35)
+polygon = PackedVector2Array(0, -37, 9, -28, 0, -19, -9, -28)
+
+[node name="PressureCore" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.52, 0.98, 1, 1)
+polygon = PackedVector2Array(0, -34, 6, -28, 0, -22, -6, -28)
+
+[node name="WeaponPivot" type="Node2D" parent="BodyVisual"]
+position = Vector2(0, -24)
+
+[node name="PressureCannon" type="Polygon2D" parent="BodyVisual/WeaponPivot"]
+color = Color(0.16, 0.34, 0.58, 1)
+polygon = PackedVector2Array(6, -5, 28, -4, 31, 0, 28, 4, 6, 5)
+
+[node name="CannonNozzle" type="Polygon2D" parent="BodyVisual/WeaponPivot"]
+color = Color(0.45, 0.95, 1, 0.96)
+polygon = PackedVector2Array(24, -3, 34, -2, 36, 0, 34, 2, 24, 3)
+
+[node name="LiquidBlade" type="Polygon2D" parent="BodyVisual/WeaponPivot"]
+visible = false
+color = Color(0.42, 0.94, 1, 0.92)
+polygon = PackedVector2Array(22, -4, 62, -9, 94, 0, 62, 9, 22, 4, 32, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_blue_mob")

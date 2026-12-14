@@ -514,7 +514,7 @@ func _on_boss_sim_trigger(defeated_boss_floor: int) -> void:
 	var res: Dictionary = GameState.simulate_boss_defeat_progression(defeated_boss_floor, cached_player, boss_sim_advance_floor)
 	if boss_sim_advance_floor:
 		var next_path: String = str(res.get("scene_path", ""))
-		if not next_path.is_empty() and ResourceLoader.exists(next_path):
+		if not next_path.is_empty():
 			if cached_player and is_instance_valid(cached_player):
 				cached_player.modal_movement_locked = false
 			get_tree().paused = false
@@ -541,10 +541,6 @@ func _refresh_debug_floor_buttons() -> void:
 		if btns[idx]:
 			var is_curr: bool = (GameState.current_floor == idx + 1)
 			btns[idx].text = "%s%s" % [labels[idx], "  [ACTUAL]" if is_curr else ""]
-	if test_3d_realm_btn:
-		test_3d_realm_btn.visible = ResourceLoader.exists("res://scenes/test_3d_realm.tscn")
-	if test_combat_arena_btn:
-		test_combat_arena_btn.visible = ResourceLoader.exists("res://scenes/test_combat_arena.tscn")
 
 
 func _on_debug_teleport_to_floor(floor_num: int) -> void:
@@ -554,8 +550,7 @@ func _on_debug_teleport_to_floor(floor_num: int) -> void:
 		GameState.save_player_state(cached_player)
 	get_tree().paused = false
 	var target_scene_path: String = GameState.teleport_to_floor(floor_num, false)
-	if ResourceLoader.exists(target_scene_path):
-		get_tree().change_scene_to_file(target_scene_path)
+	get_tree().change_scene_to_file(target_scene_path)
 
 
 func _on_debug_teleport_to_boss(floor_num: int) -> void:
@@ -565,12 +560,11 @@ func _on_debug_teleport_to_boss(floor_num: int) -> void:
 		GameState.save_player_state(cached_player)
 	get_tree().paused = false
 	var target_scene_path: String = GameState.teleport_to_floor_boss(floor_num)
-	if ResourceLoader.exists(target_scene_path):
-		get_tree().change_scene_to_file(target_scene_path)
+	get_tree().change_scene_to_file(target_scene_path)
 
 
 func _on_debug_open_3d_realm() -> void:
-	if is_fracturing_to_3d or not ResourceLoader.exists("res://scenes/test_3d_realm.tscn"):
+	if is_fracturing_to_3d:
 		return
 	is_fracturing_to_3d = true
 	_close_debug_floor_modal()
@@ -590,8 +584,6 @@ func _on_debug_open_3d_realm() -> void:
 
 func _on_debug_open_test_combat_arena() -> void:
 	_close_debug_floor_modal()
-	if not ResourceLoader.exists("res://scenes/test_combat_arena.tscn"):
-		return
 	var current_scene_path: String = ""
 	if get_tree() != null and get_tree().current_scene != null:
 		current_scene_path = get_tree().current_scene.scene_file_path

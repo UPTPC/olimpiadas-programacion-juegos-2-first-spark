@@ -1904,9 +1904,7 @@ func _setup_animated_sprite() -> void:
 
 func _load_texture_if_exists(res_path: String) -> Texture2D:
 	if ResourceLoader.exists(res_path):
-		var loaded_tex: Texture2D = load(res_path) as Texture2D
-		if loaded_tex != null:
-			return loaded_tex
+		return load(res_path) as Texture2D
 	var abs_path: String = ProjectSettings.globalize_path(res_path)
 	if FileAccess.file_exists(abs_path):
 		var img: Image = Image.load_from_file(abs_path)

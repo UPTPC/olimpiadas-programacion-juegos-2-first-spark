@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Sentinel: Fall of the Seal"
+config/name="La Caída del Centinela"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"

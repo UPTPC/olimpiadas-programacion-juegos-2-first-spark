@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puddle_lurker.gd" id="1_puddle_lurker"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lurker"]
+radius = 18.0
+
+[node name="PuddleLurker" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_puddle_lurker")
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="WaterBase" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.14, 0.58, 0.86, 0.85)
+polygon = PackedVector2Array(-20, 4, -14, -4, 0, -7, 14, -4, 20, 4, 12, 10, -12, 10)
+
+[node name="Mantle" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.10, 0.34, 0.56, 0.96)
+polygon = PackedVector2Array(-15, 2, -16, -16, -9, -28, 0, -33, 9, -28, 16, -16, 15, 2)
+
+[node name="Crest" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.32, 0.86, 1, 0.92)
+polygon = PackedVector2Array(-7, -24, 0, -37, 7, -24, 0, -18)
+
+[node name="LeftEye" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.95, 0.98, 1, 1)
+polygon = PackedVector2Array(-8, -17, -4, -18, -4, -14, -8, -14)
+
+[node name="RightEye" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.95, 0.98, 1, 1)
+polygon = PackedVector2Array(4, -18, 8, -17, 8, -14, 4, -14)
+
+[node name="Nozzle" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.76, 0.96, 1, 0.95)
+polygon = PackedVector2Array(-4, -11, 4, -11, 3, -5, -3, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_lurker")
+disabled = true

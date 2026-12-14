@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://mobs_piso1_base/nyx.gd" id="1_nyx_base"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 13.0
+
+[node name="Nyx" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_nyx_base")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.38)
+polygon = PackedVector2Array(-13, 0, -9, -4, 0, -6, 9, -4, 13, 0, 9, 4, 0, 6, -9, 4)
+
+[node name="AimRig" type="Node2D" parent="."]
+position = Vector2(0, -24)
+
+[node name="AimTelegraphBeam" type="Polygon2D" parent="AimRig"]
+visible = false
+color = Color(0.2, 0.94, 1, 0.45)
+polygon = PackedVector2Array(16, -2, 320, -1, 320, 1, 16, 2)
+
+[node name="AimMuzzleFlash" type="Polygon2D" parent="AimRig"]
+visible = false
+position = Vector2(18, 0)
+color = Color(0.45, 0.98, 1, 0.95)
+polygon = PackedVector2Array(0, -8, 10, 0, 0, 8, -6, 0)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="OuterRhombus" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.11, 0.06, 0.2, 1)
+polygon = PackedVector2Array(0, -52, 17, -28, 0, -4, -17, -28)
+
+[node name="InnerTriangle" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.24, 0.11, 0.42, 1)
+polygon = PackedVector2Array(0, -46, 11, -24, -11, -24)
+
+[node name="LeftWingShard" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.14, 0.78, 0.96, 0.88)
+polygon = PackedVector2Array(-24, -34, -17, -40, -19, -23)
+
+[node name="RightWingShard" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.14, 0.78, 0.96, 0.88)
+polygon = PackedVector2Array(24, -34, 19, -23, 17, -40)
+
+[node name="CyanCore" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.18, 0.92, 1, 1)
+polygon = PackedVector2Array(0, -37, 6, -29, 0, -21, -6, -29)
+
+[node name="CyanVisor" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -41)
+color = Color(0.52, 0.98, 1, 1)
+polygon = PackedVector2Array(-5, -2, 5, -2, 3, 2, -3, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_feet")

@@ -1,0 +1,56 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/test_3d_realm.gd" id="1_3d_script"]
+
+[sub_resource type="Environment" id="Environment_plasma_3d"]
+background_mode = 1
+background_color = Color(0.035, 0.012, 0.065, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.28, 0.1, 0.38, 1)
+ambient_light_energy = 0.72
+fog_enabled = true
+fog_light_color = Color(0.11, 0.02, 0.16, 1)
+fog_density = 0.022
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rym3d"]
+radius = 0.45
+height = 1.8
+
+[node name="Test3DRealm" type="Node3D"]
+script = ExtResource("1_3d_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_plasma_3d")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 18, 8)
+light_color = Color(0.86, 0.56, 1, 1)
+light_energy = 1.25
+
+[node name="ArenaRoot" type="Node3D" parent="."]
+
+[node name="Player3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D"]
+shape = SubResource("CapsuleShape3D_rym3d")
+
+[node name="CameraPivot" type="Node3D" parent="Player3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player3D/CameraPivot"]
+current = true
+fov = 78.0
+near = 0.05
+far = 160.0
+
+[node name="WeaponPivot" type="Node3D" parent="Player3D/CameraPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.32, -0.64)
+
+[node name="SerafinCore" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, -4.5)
+
+[node name="HazardRoot" type="Node3D" parent="."]
+
+[node name="HUD3D" type="CanvasLayer" parent="."]
+layer = 10

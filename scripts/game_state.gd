@@ -23,7 +23,7 @@ const DEVICE_GAMEPAD: int = 1
 const GAMEPAD_DEADZONE_MOVE: float = 0.20
 const GAMEPAD_DEADZONE_AIM: float = 0.22
 
-const GOLDEN_VARIANT_AURA_SCRIPT_PATH: String = "res://scripts/golden_variant_aura.gd"
+const GOLDEN_VARIANT_AURA_SCRIPT: GDScript = preload("res://scripts/golden_variant_aura.gd")
 const MOB_TRIPLE_VARIANT_CHANCE: float = 0.01       # 1% de probabilidad de mob x3 (daño x3, vel. ataque x3, vida x3)
 const MOB_GOLDEN_VARIANT_CHANCE: float = 0.0001     # 0.01% de probabilidad de variante Dorada (acumulable con x3)
 
@@ -186,21 +186,9 @@ var return_from_3d_scene_path: String = ""
 var return_from_3d_room_coords: Vector2i = Vector2i(-999, -999)
 var return_from_3d_player_pos: Vector2 = Vector2.ZERO
 
-const HITBOX_DEBUG_OVERLAY_SCRIPT_PATH: String = "res://scripts/hitbox_debug_overlay.gd"
+const HITBOX_DEBUG_OVERLAY_SCRIPT: GDScript = preload("res://scripts/hitbox_debug_overlay.gd")
 const EXHIBITION_GALLERY_SCENE_PATH: String = "res://scenes/exhibition_gallery.tscn"
 const SECTOR_B2_SCENE_PATH: String = "res://scenes/sector_b2_cache.tscn"
-
-var _cached_scripts: Dictionary = {}
-
-
-func _load_script_if_exists(path: String) -> GDScript:
-	if _cached_scripts.has(path):
-		return _cached_scripts[path] as GDScript
-	if not ResourceLoader.exists(path):
-		return null
-	var scr: GDScript = load(path) as GDScript
-	_cached_scripts[path] = scr
-	return scr
 
 # Opciones globales y atajos configurables (reasignables)
 var camera_shake_enabled: bool = true
@@ -302,12 +290,11 @@ func _ready() -> void:
 func _ensure_hitbox_debug_overlay() -> void:
 	if hitbox_debug_overlay != null and is_instance_valid(hitbox_debug_overlay):
 		return
-	var overlay_script: GDScript = _load_script_if_exists(HITBOX_DEBUG_OVERLAY_SCRIPT_PATH)
-	if overlay_script == null:
+	if HITBOX_DEBUG_OVERLAY_SCRIPT == null:
 		return
 	var overlay: Node2D = Node2D.new()
 	overlay.name = "HitboxDebugOverlay"
-	overlay.set_script(overlay_script)
+	overlay.set_script(HITBOX_DEBUG_OVERLAY_SCRIPT)
 	add_child(overlay)
 	hitbox_debug_overlay = overlay
 
@@ -323,8 +310,6 @@ func toggle_debug_hitboxes() -> bool:
 func toggle_exhibition_gallery() -> void:
 	if get_tree() == null or get_tree().current_scene == null:
 		return
-	if not ResourceLoader.exists(EXHIBITION_GALLERY_SCENE_PATH):
-		return
 	var curr_path: String = get_tree().current_scene.scene_file_path
 	var p_node: Node = get_tree().get_first_node_in_group("player")
 	if p_node != null and is_instance_valid(p_node):
@@ -335,7 +320,7 @@ func toggle_exhibition_gallery() -> void:
 	if curr_path == EXHIBITION_GALLERY_SCENE_PATH or get_tree().current_scene.name == "ExhibitionGallery":
 		var target: String = exhibition_return_scene_path
 		exhibition_return_scene_path = ""
-		if target.is_empty() or target == EXHIBITION_GALLERY_SCENE_PATH or not ResourceLoader.exists(target):
+		if target.is_empty() or target == EXHIBITION_GALLERY_SCENE_PATH:
 			target = get_scene_path_for_floor(current_floor)
 		get_tree().change_scene_to_file(target)
 	else:
@@ -349,8 +334,6 @@ func toggle_exhibition_gallery() -> void:
 func toggle_sector_b2_cache() -> void:
 	if get_tree() == null or get_tree().current_scene == null:
 		return
-	if not ResourceLoader.exists(SECTOR_B2_SCENE_PATH):
-		return
 	var curr_path: String = get_tree().current_scene.scene_file_path
 	var p_node: Node = get_tree().get_first_node_in_group("player")
 	if p_node != null and is_instance_valid(p_node):
@@ -361,7 +344,7 @@ func toggle_sector_b2_cache() -> void:
 	if curr_path == SECTOR_B2_SCENE_PATH or get_tree().current_scene.name == "SectorB2Cache":
 		var target: String = sector_b2_return_scene_path
 		sector_b2_return_scene_path = ""
-		if target.is_empty() or target == SECTOR_B2_SCENE_PATH or not ResourceLoader.exists(target):
+		if target.is_empty() or target == SECTOR_B2_SCENE_PATH:
 			target = get_scene_path_for_floor(current_floor)
 		get_tree().change_scene_to_file(target)
 	else:
@@ -1162,19 +1145,12 @@ func get_floor_info(floor_num: int) -> Dictionary:
 
 
 func get_scene_path_for_floor(floor_num: int) -> String:
-	var candidate_path: String = str(get_floor_info(floor_num).get("scene_path", "res://scenes/dungeon_floor.tscn"))
-	if ResourceLoader.exists(candidate_path):
-		return candidate_path
-	return "res://scenes/dungeon_floor.tscn"
+	return str(get_floor_info(floor_num).get("scene_path", "res://scenes/dungeon_floor.tscn"))
 
 
 func is_fixed_floor(floor_num: int = -1) -> bool:
 	var f: int = current_floor if floor_num < 0 else floor_num
-	var info: Dictionary = get_floor_info(f)
-	if not bool(info.get("is_fixed", false)):
-		return false
-	var fixed_path: String = str(info.get("scene_path", ""))
-	return not fixed_path.is_empty() and ResourceLoader.exists(fixed_path)
+	return bool(get_floor_info(f).get("is_fixed", false))
 
 
 ## Pregenera los 3 laberintos base (Pisos 1, 2 y 3) usando exactamente la misma lógica sin duplicar código.
@@ -1822,10 +1798,9 @@ func roll_and_apply_rare_mob_variants(mob: Node, force_triple: bool = false, for
 		mob.set_meta("variant_golden", true)
 		mob.add_to_group("variant_golden")
 
-	var aura_script: GDScript = _load_script_if_exists(GOLDEN_VARIANT_AURA_SCRIPT_PATH)
-	if aura_script != null:
+	if GOLDEN_VARIANT_AURA_SCRIPT != null:
 		var aura: Node2D = Node2D.new()
-		aura.set_script(aura_script)
+		aura.set_script(GOLDEN_VARIANT_AURA_SCRIPT)
 		mob.add_child(aura)
 		aura.call("configure_variant", is_triple, is_golden)
 

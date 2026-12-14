@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/rey_golem_dummy.gd" id="1_rey_golem"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rey_feet"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rey_weak"]
+radius = 30.0
+
+[node name="ReyGolemDummy" type="CharacterBody2D"]
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_rey_golem")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.5)
+polygon = PackedVector2Array(-36, 0, -26, -12, 0, -16, 26, -12, 36, 0, 26, 12, 0, 16, -26, 12)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="RoyalMantle" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.42, 0.12, 0.24, 1)
+polygon = PackedVector2Array(-34, -2, 34, -2, 28, -74, -28, -74)
+
+[node name="MonolithBody" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.24, 0.26, 0.34, 1)
+polygon = PackedVector2Array(-26, -4, 26, -4, 32, -46, 20, -82, -20, -82, -32, -46)
+
+[node name="LeftPauldron" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.35, 0.38, 0.48, 1)
+polygon = PackedVector2Array(-38, -32, -18, -32, -16, -74, -36, -64)
+
+[node name="RightPauldron" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.35, 0.38, 0.48, 1)
+polygon = PackedVector2Array(18, -32, 38, -32, 36, -64, 16, -74)
+
+[node name="RoyalCore" type="Polygon2D" parent="BodyVisual"]
+color = Color(1, 0.82, 0.22, 1)
+polygon = PackedVector2Array(0, -64, 14, -44, 0, -24, -14, -44)
+
+[node name="VisorEyes" type="Polygon2D" parent="BodyVisual"]
+color = Color(1, 0.22, 0.32, 1)
+polygon = PackedVector2Array(-12, -72, 12, -72, 9, -66, -9, -66)
+
+[node name="Crown" type="Polygon2D" parent="BodyVisual"]
+color = Color(1, 0.84, 0.18, 1)
+polygon = PackedVector2Array(-18, -82, -22, -104, -10, -92, 0, -110, 10, -92, 22, -104, 18, -82)
+
+[node name="CrownGemCenter" type="Polygon2D" parent="BodyVisual/Crown"]
+color = Color(0.95, 0.18, 0.35, 1)
+polygon = PackedVector2Array(0, -102, 4, -95, 0, -88, -4, -95)
+
+[node name="CrownGemLeft" type="Polygon2D" parent="BodyVisual/Crown"]
+color = Color(0.2, 0.58, 1, 1)
+polygon = PackedVector2Array(-13, -94, -10, -89, -13, -85, -16, -89)
+
+[node name="CrownGemRight" type="Polygon2D" parent="BodyVisual/Crown"]
+color = Color(0.2, 0.58, 1, 1)
+polygon = PackedVector2Array(13, -94, 16, -89, 13, -85, 10, -89)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_rey_feet")
+
+[node name="WeakPointHitbox" type="Area2D" parent="." groups=["golem_weak_point"]]
+position = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeakPointHitbox"]
+shape = SubResource("CircleShape2D_rey_weak")

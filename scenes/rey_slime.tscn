@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/rey_slime.gd" id="1_rey_slime_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rey_slime_feet"]
+radius = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rey_slime_hurtbox"]
+radius = 96.0
+
+[node name="ReySlime" type="CharacterBody2D"]
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_rey_slime_script")
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("CircleShape2D_rey_slime_feet")
+
+[node name="BossHurtbox" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 1
+monitoring = true
+monitorable = true
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="BossHurtbox"]
+position = Vector2(0, -64)
+shape = SubResource("CircleShape2D_rey_slime_hurtbox")

@@ -16,46 +16,23 @@ class_name DungeonGenerator
 ##    - Pilares Infestados (~40% de los pilares en salas de combate): invocan 1-2 Ácaros cada 6.5s cuando Rym está a < 150 px (máx 3 activaciones).
 ##    - Nuevo enemigo Esqueleto de Hierro en salas con distance >= 5 (80% prob, 1 a 2 por sala).
 
-const ACARO_SCENE_PATH: String = "res://scenes/acaro_escoria.tscn"
-const GOLEM_SCENE_PATH: String = "res://scenes/golem_solido.tscn"
-const ESQUELETO_SCENE_PATH: String = "res://scenes/esqueleto_hierro.tscn"
-const AVISPA_AIRE_SCENE_PATH: String = "res://scenes/avispa_aire.tscn"
-const BURBUJA_PRESURIZADA_SCENE_PATH: String = "res://scenes/burbuja_presurizada.tscn"
-const SLIME_LIQUIDO_SCENE_PATH: String = "res://scenes/slime_liquido.tscn"
-const PUDDLE_LURKER_SCENE_PATH: String = "res://scenes/puddle_lurker.tscn"
-const BLUE_LIQUID_MOB_SCENE_PATH: String = "res://scenes/blue_liquid_mob.tscn"
-const SLOOG_SCENE_PATH: String = "res://scenes/sloog.tscn"
-const NYX_SCENE_PATH: String = "res://scenes/nyx.tscn"
-const GUARDIAN_PISO1_SCENE_PATH: String = "res://scenes/guardian_piso1.tscn"
-const TULPA_PISO2_SCENE_PATH: String = "res://scenes/jefe_piso2_tulpa.tscn"
-const TULPA_BOSS_RIVER_SCRIPT_PATH: String = "res://scripts/tulpa_boss_river.gd"
-const JEFE_PISO3_AIRE_SCENE_PATH: String = "res://scenes/jefe_piso3_aire.tscn"
-const REY_GOLEM_DUMMY_SCENE_PATH: String = "res://scenes/rey_golem_dummy.tscn"
-const REY_SLIME_PIT_HELPER_SCRIPT_PATH: String = "res://scripts/rey_slime_pit_helper.gd"
-const ORBE_SCENE_PATH: String = "res://scenes/orbe_curacion.tscn"
-
-var _cached_scenes: Dictionary = {}
-var _cached_scripts: Dictionary = {}
-
-
-func _load_scene_if_exists(path: String) -> PackedScene:
-	if _cached_scenes.has(path):
-		return _cached_scenes[path] as PackedScene
-	if not ResourceLoader.exists(path):
-		return null
-	var sc: PackedScene = load(path) as PackedScene
-	_cached_scenes[path] = sc
-	return sc
-
-
-func _load_script_if_exists(path: String) -> GDScript:
-	if _cached_scripts.has(path):
-		return _cached_scripts[path] as GDScript
-	if not ResourceLoader.exists(path):
-		return null
-	var scr: GDScript = load(path) as GDScript
-	_cached_scripts[path] = scr
-	return scr
+const ACARO_SCENE: PackedScene = preload("res://scenes/acaro_escoria.tscn")
+const GOLEM_SCENE: PackedScene = preload("res://scenes/golem_solido.tscn")
+const ESQUELETO_SCENE: PackedScene = preload("res://scenes/esqueleto_hierro.tscn")
+const AVISPA_AIRE_SCENE: PackedScene = preload("res://scenes/avispa_aire.tscn")
+const BURBUJA_PRESURIZADA_SCENE: PackedScene = preload("res://scenes/burbuja_presurizada.tscn")
+const SLIME_LIQUIDO_SCENE: PackedScene = preload("res://scenes/slime_liquido.tscn")
+const PUDDLE_LURKER_SCENE: PackedScene = preload("res://scenes/puddle_lurker.tscn")
+const BLUE_LIQUID_MOB_SCENE: PackedScene = preload("res://scenes/blue_liquid_mob.tscn")
+const SLOOG_SCENE: PackedScene = preload("res://scenes/sloog.tscn")
+const NYX_SCENE: PackedScene = preload("res://scenes/nyx.tscn")
+const GUARDIAN_PISO1_SCENE: PackedScene = preload("res://scenes/guardian_piso1.tscn")
+const TULPA_PISO2_SCENE: PackedScene = preload("res://scenes/jefe_piso2_tulpa.tscn")
+const TULPA_BOSS_RIVER_SCRIPT: GDScript = preload("res://scripts/tulpa_boss_river.gd")
+const JEFE_PISO3_AIRE_SCENE: PackedScene = preload("res://scenes/jefe_piso3_aire.tscn")
+const REY_GOLEM_DUMMY_SCENE: PackedScene = preload("res://scenes/rey_golem_dummy.tscn")
+const REY_SLIME_PIT_HELPER_SCRIPT: GDScript = preload("res://scripts/rey_slime_pit_helper.gd")
+const ORBE_SCENE: PackedScene = preload("res://scenes/orbe_curacion.tscn")
 
 const TILE_SIZE: float = 32.0
 const MACRO_PITCH_TILES: int = 76
@@ -108,18 +85,12 @@ func _ready() -> void:
 func _setup_rey_slime_pit_helper() -> void:
 	if rey_slime_pit_helper != null and is_instance_valid(rey_slime_pit_helper):
 		rey_slime_pit_helper.queue_free()
-		rey_slime_pit_helper = null
-	var helper_script: GDScript = _load_script_if_exists(REY_SLIME_PIT_HELPER_SCRIPT_PATH)
-	if helper_script == null:
-		return
 	rey_slime_pit_helper = Node2D.new()
 	rey_slime_pit_helper.name = "ReySlimePitHelper"
-	rey_slime_pit_helper.set_script(helper_script)
+	rey_slime_pit_helper.set_script(REY_SLIME_PIT_HELPER_SCRIPT)
 	add_child(rey_slime_pit_helper)
-	if rey_slime_pit_helper.has_method("setup_controller"):
-		rey_slime_pit_helper.call("setup_controller", floor_layer, world_y_sort, player, room_info_label, camera_zones_layer, zone_camera, false)
-	if rey_slime_pit_helper.has_signal("returned_from_special_room"):
-		rey_slime_pit_helper.connect("returned_from_special_room", _on_returned_from_rey_slime_special_room)
+	rey_slime_pit_helper.call("setup_controller", floor_layer, world_y_sort, player, room_info_label, camera_zones_layer, zone_camera, false)
+	rey_slime_pit_helper.connect("returned_from_special_room", _on_returned_from_rey_slime_special_room)
 
 
 func _exit_tree() -> void:
@@ -1529,8 +1500,7 @@ func _spawn_floor2_water_features(coords: Vector2i, room: Dictionary, center_w: 
 	# 3. Mob de los charcos (Charky / PuddleLurker): disponible a partir de la Sala 2 (dist >= 2),
 	# manteniendo el límite (~3 de cada 8 charcos y nunca en todos los charcos de la sala)
 	var room_dist: int = int(room.get("distance", 0))
-	var lurker_scene: PackedScene = _load_scene_if_exists(PUDDLE_LURKER_SCENE_PATH)
-	if room_dist >= 2 and lurker_scene != null and not shallow_pools_list.is_empty():
+	if room_dist >= 2 and PUDDLE_LURKER_SCENE != null and not shallow_pools_list.is_empty():
 		var max_mobs_here: int = maxi(0, shallow_pools_list.size() - 1) if shallow_pools_list.size() >= 2 else 1
 		var spawned_here: int = 0
 		var puddle_mobs_arr: Array = rt["puddle_mobs"] as Array
@@ -1539,7 +1509,7 @@ func _spawn_floor2_water_features(coords: Vector2i, room: Dictionary, center_w: 
 				break
 			if not _draw_floor2_puddle_mob_slot():
 				continue
-			var lurker: CharacterBody2D = lurker_scene.instantiate() as CharacterBody2D
+			var lurker: CharacterBody2D = PUDDLE_LURKER_SCENE.instantiate() as CharacterBody2D
 			if lurker == null:
 				continue
 			lurker.call("setup_lurker", shallow_pools_list, p_idx, elev)
@@ -1756,12 +1726,11 @@ func _spawn_boss_chamber_structures(coords: Vector2i, room: Dictionary, center_w
 
 ## Crea el río / riachuelo continuo del mapa del Jefe del Piso 2 en lugar de la antigua franja rojo oscuro.
 func _spawn_floor2_boss_river(coords: Vector2i, center_w: Vector2) -> Node2D:
-	var river_script: GDScript = _load_script_if_exists(TULPA_BOSS_RIVER_SCRIPT_PATH)
-	if floor_layer == null or river_script == null:
+	if floor_layer == null or TULPA_BOSS_RIVER_SCRIPT == null:
 		return null
 	var river: Node2D = Node2D.new()
 	river.name = "TulpaBossRiver"
-	river.set_script(river_script)
+	river.set_script(TULPA_BOSS_RIVER_SCRIPT)
 	floor_layer.add_child(river)
 	river.call("setup_boss_river", center_w, 720.0, 148.0, 68.0)
 	if room_runtime.has(coords):
@@ -1889,12 +1858,12 @@ func _is_world_point_safe_for_spawn(room: Dictionary, pt: Vector2, wall_margin: 
 	if not room_runtime.has(coords):
 		return false
 	var rt: Dictionary = room_runtime[coords]
-	var interior_margin: float = maxf(96.0, wall_margin)
+	var safe_margin: float = maxf(96.0, wall_margin)
 
 	# 1. Debe estar dentro de alguno de los rectángulos interiores de la sala con margen >= 96.0 px respecto a muros
 	var inside_rect: bool = false
 	for r_var in (rt["world_rects"] as Array):
-		var r: Rect2 = (r_var as Rect2).grow(-interior_margin)
+		var r: Rect2 = (r_var as Rect2).grow(-safe_margin)
 		if r.has_point(pt):
 			inside_rect = true
 			break
@@ -2096,8 +2065,7 @@ func _spawn_normal_chamber_enemies_now(coords: Vector2i, room: Dictionary, cente
 ## Instancia las 3 variantes de Slime del Piso 2 garantizando variedad (al menos 1 de cada tipo si count >= 3)
 ## y conectando sus mini-slimes al registro de enemigos activos de la sala.
 func _spawn_floor2_slimes_in_room(coords: Vector2i, room: Dictionary, center_w: Vector2, count: int, hp_mult: float) -> void:
-	var slime_scene: PackedScene = _load_scene_if_exists(SLIME_LIQUIDO_SCENE_PATH)
-	if slime_scene == null or not room_runtime.has(coords):
+	if SLIME_LIQUIDO_SCENE == null or not room_runtime.has(coords):
 		return
 	var rt: Dictionary = room_runtime[coords]
 	var enemies_arr: Array = rt["enemies"] as Array
@@ -2126,32 +2094,27 @@ func _spawn_floor2_slimes_in_room(coords: Vector2i, room: Dictionary, center_w: 
 
 		# Giga Slime: cámaras inferiores desde la Sala 6 (1 por sala, sustituye al último slime mediano)
 		var is_giga_spawn: bool = (dist >= GIGA_SLIME_MIN_ROOM and i == count - 1 and count >= 2)
-		var slime: CharacterBody2D = slime_scene.instantiate() as CharacterBody2D
+		var slime: SlimeLiquido = SLIME_LIQUIDO_SCENE.instantiate() as SlimeLiquido
 		if slime == null:
 			continue
 		slime.position = spawn_pt
 		if is_giga_spawn:
-			slime.call("configure_giga_slime", var_id, elev, hp_mult)
-			if slime.has_signal("medium_slimes_spawned"):
-				slime.connect("medium_slimes_spawned", func(meds: Array) -> void:
-					_on_medium_slimes_spawned(meds, coords)
-				)
-		else:
-			slime.call("configure_slime", var_id, false, elev)
-			var scaled_hp: float = round(float(slime.get("max_health")) * hp_mult)
-			slime.set("max_health", scaled_hp)
-			slime.set("current_health", scaled_hp)
-		_apply_elevation_to_node(slime, elev)
-		if slime.has_signal("mini_slimes_spawned"):
-			slime.connect("mini_slimes_spawned", func(minis: Array) -> void:
-				_on_slime_mini_slimes_spawned(minis, coords)
+			slime.configure_giga_slime(var_id as SlimeLiquido.SlimeVariant, elev, hp_mult)
+			slime.medium_slimes_spawned.connect(func(meds: Array) -> void:
+				_on_medium_slimes_spawned(meds, coords)
 			)
-		if slime.has_signal("slime_fused"):
-			slime.connect("slime_fused", _on_slime_fused.bind(coords))
-		if slime.has_signal("big_slimes_fused"):
-			slime.connect("big_slimes_fused", _on_big_slimes_fused.bind(coords))
-		if slime.has_signal("rey_slime_ritual_triggered") and not slime.is_connected("rey_slime_ritual_triggered", _on_rey_slime_ritual_triggered.bind(coords)):
-			slime.connect("rey_slime_ritual_triggered", _on_rey_slime_ritual_triggered.bind(coords))
+		else:
+			slime.configure_slime(var_id as SlimeLiquido.SlimeVariant, false, elev)
+			slime.max_health = round(slime.max_health * hp_mult)
+			slime.current_health = slime.max_health
+		_apply_elevation_to_node(slime, elev)
+		slime.mini_slimes_spawned.connect(func(minis: Array) -> void:
+			_on_slime_mini_slimes_spawned(minis, coords)
+		)
+		slime.slime_fused.connect(_on_slime_fused.bind(coords))
+		slime.big_slimes_fused.connect(_on_big_slimes_fused.bind(coords))
+		if not slime.rey_slime_ritual_triggered.is_connected(_on_rey_slime_ritual_triggered.bind(coords)):
+			slime.rey_slime_ritual_triggered.connect(_on_rey_slime_ritual_triggered.bind(coords))
 		world_y_sort.add_child(slime)
 		GameState.roll_and_apply_rare_mob_variants(slime)
 		enemies_arr.append(slime)
@@ -2160,8 +2123,8 @@ func _spawn_floor2_slimes_in_room(coords: Vector2i, room: Dictionary, center_w: 
 ## Registra en la sala los 2 slimes medianos soltados por un Giga Slime (y conecta sus propias señales de minis/fusión).
 func _on_medium_slimes_spawned(mediums: Array, coords: Vector2i) -> void:
 	for med in mediums:
-		if is_instance_valid(med) and med is Node2D and (med as Node).has_signal("slime_fused"):
-			_on_slime_fused(med as Node2D, coords)
+		if is_instance_valid(med) and med is SlimeLiquido:
+			_on_slime_fused(med as SlimeLiquido, coords)
 
 
 ## Piso 3: Avispa de Aire (80 HP) y Burbuja Presurizada (variante 4..7) desde la Sala 3.
@@ -2174,13 +2137,11 @@ func _spawn_floor3_air_mobs(coords: Vector2i, room: Dictionary, center_w: Vector
 	var wasp_count: int = 1 if dist <= 4 else 2
 	var bubble_count: int = 1 if dist <= 4 else 2
 	var air_offsets: Array[Vector2] = [Vector2(-220.0, -180.0), Vector2(220.0, 170.0), Vector2(0.0, -230.0), Vector2(-250.0, 160.0)]
-	var wasp_scene: PackedScene = _load_scene_if_exists(AVISPA_AIRE_SCENE_PATH)
-	var bubble_scene: PackedScene = _load_scene_if_exists(BURBUJA_PRESURIZADA_SCENE_PATH)
 
 	for i in range(wasp_count):
-		if wasp_scene == null:
+		if AVISPA_AIRE_SCENE == null:
 			break
-		var wasp: CharacterBody2D = wasp_scene.instantiate() as CharacterBody2D
+		var wasp: CharacterBody2D = AVISPA_AIRE_SCENE.instantiate() as CharacterBody2D
 		if wasp == null:
 			continue
 		var w_off: Vector2 = air_offsets[i % air_offsets.size()]
@@ -2195,9 +2156,9 @@ func _spawn_floor3_air_mobs(coords: Vector2i, room: Dictionary, center_w: Vector
 		enemies_arr.append(wasp)
 
 	for j in range(bubble_count):
-		if bubble_scene == null:
+		if BURBUJA_PRESURIZADA_SCENE == null:
 			break
-		var bub: CharacterBody2D = bubble_scene.instantiate() as CharacterBody2D
+		var bub: CharacterBody2D = BURBUJA_PRESURIZADA_SCENE.instantiate() as CharacterBody2D
 		if bub == null:
 			continue
 		var b_off: Vector2 = air_offsets[(j + 2) % air_offsets.size()]
@@ -2219,15 +2180,15 @@ func _on_slime_mini_slimes_spawned(minis: Array, coords: Vector2i) -> void:
 	for m in minis:
 		if is_instance_valid(m) and not (m in enemies_arr):
 			enemies_arr.append(m)
-			if m is Node:
-				var m_node: Node = m as Node
-				if m_node.has_signal("slime_fused") and not m_node.is_connected("slime_fused", _on_slime_fused.bind(coords)):
-					m_node.connect("slime_fused", _on_slime_fused.bind(coords))
-				if m_node.has_signal("minis_quad_fused") and not m_node.is_connected("minis_quad_fused", _on_minis_quad_fused.bind(coords)):
-					m_node.connect("minis_quad_fused", _on_minis_quad_fused.bind(coords))
+			if m is SlimeLiquido:
+				var m_slime: SlimeLiquido = m as SlimeLiquido
+				if not m_slime.slime_fused.is_connected(_on_slime_fused.bind(coords)):
+					m_slime.slime_fused.connect(_on_slime_fused.bind(coords))
+				if not m_slime.minis_quad_fused.is_connected(_on_minis_quad_fused.bind(coords)):
+					m_slime.minis_quad_fused.connect(_on_minis_quad_fused.bind(coords))
 
 
-func _on_slime_fused(new_big: Node2D, coords: Vector2i) -> void:
+func _on_slime_fused(new_big: SlimeLiquido, coords: Vector2i) -> void:
 	if not room_runtime.has(coords) or not is_instance_valid(new_big):
 		return
 	var rt: Dictionary = room_runtime[coords]
@@ -2235,19 +2196,18 @@ func _on_slime_fused(new_big: Node2D, coords: Vector2i) -> void:
 	if new_big in enemies_arr:
 		return
 	enemies_arr.append(new_big)
-	if new_big.has_signal("mini_slimes_spawned"):
-		new_big.connect("mini_slimes_spawned", func(minis: Array) -> void:
-			_on_slime_mini_slimes_spawned(minis, coords)
-		)
-	if new_big.has_signal("slime_fused") and not new_big.is_connected("slime_fused", _on_slime_fused.bind(coords)):
-		new_big.connect("slime_fused", _on_slime_fused.bind(coords))
-	if new_big.has_signal("big_slimes_fused") and not new_big.is_connected("big_slimes_fused", _on_big_slimes_fused.bind(coords)):
-		new_big.connect("big_slimes_fused", _on_big_slimes_fused.bind(coords))
-	if new_big.has_signal("rey_slime_ritual_triggered") and not new_big.is_connected("rey_slime_ritual_triggered", _on_rey_slime_ritual_triggered.bind(coords)):
-		new_big.connect("rey_slime_ritual_triggered", _on_rey_slime_ritual_triggered.bind(coords))
+	new_big.mini_slimes_spawned.connect(func(minis: Array) -> void:
+		_on_slime_mini_slimes_spawned(minis, coords)
+	)
+	if not new_big.slime_fused.is_connected(_on_slime_fused.bind(coords)):
+		new_big.slime_fused.connect(_on_slime_fused.bind(coords))
+	if not new_big.big_slimes_fused.is_connected(_on_big_slimes_fused.bind(coords)):
+		new_big.big_slimes_fused.connect(_on_big_slimes_fused.bind(coords))
+	if not new_big.rey_slime_ritual_triggered.is_connected(_on_rey_slime_ritual_triggered.bind(coords)):
+		new_big.rey_slime_ritual_triggered.connect(_on_rey_slime_ritual_triggered.bind(coords))
 
 
-func _on_big_slimes_fused(new_big: Node2D, involved_types: Array, coords: Vector2i) -> void:
+func _on_big_slimes_fused(new_big: SlimeLiquido, involved_types: Array, coords: Vector2i) -> void:
 	if not room_runtime.has(coords) or not is_instance_valid(new_big):
 		return
 	var rt: Dictionary = room_runtime[coords]
@@ -2264,20 +2224,19 @@ func _on_minis_quad_fused(new_mediums: Array, coords: Vector2i) -> void:
 	if not room_runtime.has(coords):
 		return
 	for med in new_mediums:
-		if is_instance_valid(med) and med is Node2D and (med as Node).has_signal("slime_fused"):
-			_on_slime_fused(med as Node2D, coords)
+		if is_instance_valid(med) and med is SlimeLiquido:
+			_on_slime_fused(med as SlimeLiquido, coords)
 
 
 func _spawn_floor2_sloogs_in_room(coords: Vector2i, room: Dictionary, center_w: Vector2, count: int, hp_mult: float) -> void:
-	var sloog_scene: PackedScene = _load_scene_if_exists(SLOOG_SCENE_PATH)
-	if sloog_scene == null or not room_runtime.has(coords):
+	if SLOOG_SCENE == null or not room_runtime.has(coords):
 		return
 	var rt: Dictionary = room_runtime[coords]
 	var enemies_arr: Array = rt["enemies"] as Array
 	var elev: int = clampi(int(room.get("elevation_level", 0)), 0, 1)
 	var sloog_offsets: Array[Vector2] = [Vector2(0.0, -180.0), Vector2(-210.0, 140.0), Vector2(210.0, 140.0)]
 	for i in range(count):
-		var sloog_mob: CharacterBody2D = sloog_scene.instantiate() as CharacterBody2D
+		var sloog_mob: CharacterBody2D = SLOOG_SCENE.instantiate() as CharacterBody2D
 		if sloog_mob == null:
 			continue
 		var pref_off: Vector2 = sloog_offsets[i % sloog_offsets.size()]
@@ -2293,15 +2252,14 @@ func _spawn_floor2_sloogs_in_room(coords: Vector2i, room: Dictionary, center_w: 
 
 
 func _spawn_floor1_nyx_in_room(coords: Vector2i, room: Dictionary, center_w: Vector2, count: int, hp_mult: float) -> void:
-	var nyx_scene: PackedScene = _load_scene_if_exists(NYX_SCENE_PATH)
-	if nyx_scene == null or not room_runtime.has(coords):
+	if NYX_SCENE == null or not room_runtime.has(coords):
 		return
 	var rt: Dictionary = room_runtime[coords]
 	var enemies_arr: Array = rt["enemies"] as Array
 	var elev: int = clampi(int(room.get("elevation_level", 0)), 0, 1)
 	var nyx_offsets: Array[Vector2] = [Vector2(210.0, -170.0), Vector2(-210.0, 170.0), Vector2(0.0, -210.0)]
 	for i in range(count):
-		var nyx_mob: CharacterBody2D = nyx_scene.instantiate() as CharacterBody2D
+		var nyx_mob: CharacterBody2D = NYX_SCENE.instantiate() as CharacterBody2D
 		if nyx_mob == null:
 			continue
 		var pref_off: Vector2 = nyx_offsets[i % nyx_offsets.size()]
@@ -2317,15 +2275,14 @@ func _spawn_floor1_nyx_in_room(coords: Vector2i, room: Dictionary, center_w: Vec
 
 
 func _spawn_floor2_blue_liquid_mobs(coords: Vector2i, room: Dictionary, center_w: Vector2, count: int, hp_mult: float) -> void:
-	var blue_scene: PackedScene = _load_scene_if_exists(BLUE_LIQUID_MOB_SCENE_PATH)
-	if blue_scene == null or not room_runtime.has(coords):
+	if BLUE_LIQUID_MOB_SCENE == null or not room_runtime.has(coords):
 		return
 	var rt: Dictionary = room_runtime[coords]
 	var enemies_arr: Array = rt["enemies"] as Array
 	var elev: int = clampi(int(room.get("elevation_level", 0)), 0, 1)
 	var blue_offsets: Array[Vector2] = [Vector2(0.0, -210.0), Vector2(-240.0, 150.0), Vector2(240.0, 150.0)]
 	for i in range(count):
-		var mob: CharacterBody2D = blue_scene.instantiate() as CharacterBody2D
+		var mob: CharacterBody2D = BLUE_LIQUID_MOB_SCENE.instantiate() as CharacterBody2D
 		if mob == null:
 			continue
 		var pref_off: Vector2 = blue_offsets[i % blue_offsets.size()]
@@ -2341,8 +2298,7 @@ func _spawn_floor2_blue_liquid_mobs(coords: Vector2i, room: Dictionary, center_w
 
 
 func _spawn_iron_skeletons_in_room(coords: Vector2i, room: Dictionary, center_w: Vector2, count: int) -> void:
-	var esqueleto_scene: PackedScene = _load_scene_if_exists(ESQUELETO_SCENE_PATH)
-	if esqueleto_scene == null or not room_runtime.has(coords):
+	if ESQUELETO_SCENE == null or not room_runtime.has(coords):
 		return
 	# Regla de reubicación: solo Piso 1 desde la Sala 5, con máximo de 2 Esqueletos de Hierro vivos por sala
 	if GameState.current_floor != 1 or int(room.get("distance", 1)) < IRON_SKELETON_MIN_ROOM:
@@ -2360,7 +2316,7 @@ func _spawn_iron_skeletons_in_room(coords: Vector2i, room: Dictionary, center_w:
 	var skel_offsets: Array[Vector2] = [Vector2(-190.0, -160.0), Vector2(190.0, 160.0)]
 
 	for i in range(count):
-		var skel: CharacterBody2D = esqueleto_scene.instantiate() as CharacterBody2D
+		var skel: EsqueletoHierro = ESQUELETO_SCENE.instantiate() as EsqueletoHierro
 		if skel:
 			var pref_off: Vector2 = skel_offsets[i % skel_offsets.size()]
 			var spawn_pt: Vector2 = _find_safe_interior_spawn_point(room, center_w, pref_off)
@@ -2390,10 +2346,8 @@ func _instantiate_enemies_in_room(
 	var elev: int = clampi(int(room.get("elevation_level", 0)), 0, 1)
 	var dist: int = int(room.get("distance", 1))
 	var golem_dmg: float = _get_golem_damage_for_distance(dist)
-	var acaro_scene: PackedScene = _load_scene_if_exists(ACARO_SCENE_PATH)
-	var golem_scene: PackedScene = _load_scene_if_exists(GOLEM_SCENE_PATH)
 
-	var total_acaros: int = (ceili(float(base_acaros) * 1.75) + randi_range(1, 2)) if (base_acaros > 0 and acaro_scene != null) else 0
+	var total_acaros: int = (ceili(float(base_acaros) * 1.75) + randi_range(1, 2)) if base_acaros > 0 else 0
 	var pack_size: int = 5 # Clusters de 4 a 6 ácaros por manada
 
 	var pack_anchor_offsets: Array[Vector2] = [
@@ -2413,7 +2367,7 @@ func _instantiate_enemies_in_room(
 			pack_center = _find_safe_interior_spawn_point(room, center_w, -anchor_off)
 
 		for m in range(current_pack_count):
-			var acaro: AcaroEscoria = acaro_scene.instantiate() as AcaroEscoria
+			var acaro: AcaroEscoria = ACARO_SCENE.instantiate() as AcaroEscoria
 			if acaro:
 				var angle: float = (TAU / float(maxi(1, current_pack_count))) * float(m) + randf_range(-0.2, 0.2)
 				var member_offset: Vector2 = Vector2.from_angle(angle) * randf_range(18.0, 26.0)
@@ -2432,24 +2386,22 @@ func _instantiate_enemies_in_room(
 		spawned_count += current_pack_count
 		pack_idx += 1
 
-	if golem_scene != null:
-		for j in range(num_golems):
-			var golem: CharacterBody2D = golem_scene.instantiate() as CharacterBody2D
-			if golem:
-				var g_off: Vector2 = pack_anchor_offsets[(j + 4) % pack_anchor_offsets.size()] * 0.85
-				var g_pt: Vector2 = _find_safe_interior_spawn_point(room, center_w, g_off)
-				if player and g_pt.distance_to(player.global_position) < 120.0:
-					g_pt = _find_safe_interior_spawn_point(room, center_w, -g_off)
-				golem.position = g_pt
-				var scaled_g_hp: float = round(float(golem.get("max_health")) * hp_mult)
-				golem.set("max_health", scaled_g_hp)
-				golem.set("current_health", scaled_g_hp)
-				golem.set("attack_damage", golem_dmg)
-				golem.set("drops_room_key", false)
-				_apply_elevation_to_node(golem, elev)
-				world_y_sort.add_child(golem)
-				GameState.roll_and_apply_rare_mob_variants(golem)
-				enemies_arr.append(golem)
+	for j in range(num_golems):
+		var golem: GolemSolido = GOLEM_SCENE.instantiate() as GolemSolido
+		if golem:
+			var g_off: Vector2 = pack_anchor_offsets[(j + 4) % pack_anchor_offsets.size()] * 0.85
+			var g_pt: Vector2 = _find_safe_interior_spawn_point(room, center_w, g_off)
+			if player and g_pt.distance_to(player.global_position) < 120.0:
+				g_pt = _find_safe_interior_spawn_point(room, center_w, -g_off)
+			golem.position = g_pt
+			golem.max_health = round(golem.max_health * hp_mult)
+			golem.current_health = golem.max_health
+			golem.attack_damage = golem_dmg
+			golem.drops_room_key = false
+			_apply_elevation_to_node(golem, elev)
+			world_y_sort.add_child(golem)
+			GameState.roll_and_apply_rare_mob_variants(golem)
+			enemies_arr.append(golem)
 
 
 func _physics_process(delta: float) -> void:
@@ -2629,24 +2581,19 @@ func _on_player_entered_room_trigger(coords: Vector2i) -> void:
 		_update_hud_banner_for_room(coords)
 
 	elif r_type == "BOSS":
-		var guardian_scene: PackedScene = _load_scene_if_exists(GUARDIAN_PISO1_SCENE_PATH)
-		var tulpa_scene: PackedScene = _load_scene_if_exists(TULPA_PISO2_SCENE_PATH)
-		var air_boss_scene: PackedScene = _load_scene_if_exists(JEFE_PISO3_AIRE_SCENE_PATH)
-		var rey_golem_scene: PackedScene = _load_scene_if_exists(REY_GOLEM_DUMMY_SCENE_PATH)
-
 		_set_lockdown_state(true)
 		active_locked_room = coords
 		rt["combat_started"] = true
 		_set_room_gates_locked(coords, true)
-		if GameState.current_floor == 1 and guardian_scene != null:
-			var guardian: CharacterBody2D = guardian_scene.instantiate() as CharacterBody2D
+		if GameState.current_floor == 1 and GUARDIAN_PISO1_SCENE != null:
+			var guardian: GuardianPiso1 = GUARDIAN_PISO1_SCENE.instantiate() as GuardianPiso1
 			if guardian:
 				guardian.position = center_w + Vector2(0.0, -100.0)
-				guardian.set("arena_center", center_w)
+				guardian.arena_center = center_w
 				world_y_sort.add_child(guardian)
 				(rt["enemies"] as Array).append(guardian)
-		elif GameState.current_floor == 2 and tulpa_scene != null:
-			var tulpa: CharacterBody2D = tulpa_scene.instantiate() as CharacterBody2D
+		elif GameState.current_floor == 2 and TULPA_PISO2_SCENE != null:
+			var tulpa: CharacterBody2D = TULPA_PISO2_SCENE.instantiate() as CharacterBody2D
 			if tulpa:
 				tulpa.position = center_w + Vector2(0.0, -90.0)
 				tulpa.set("arena_center", center_w)
@@ -2657,8 +2604,8 @@ func _on_player_entered_room_trigger(coords: Vector2i) -> void:
 					tulpa.connect("tulpa_phase2_split", _on_tulpa_phase2_split.bind(coords))
 				world_y_sort.add_child(tulpa)
 				(rt["enemies"] as Array).append(tulpa)
-		elif GameState.current_floor == 3 and air_boss_scene != null:
-			var air_boss: CharacterBody2D = air_boss_scene.instantiate() as CharacterBody2D
+		elif GameState.current_floor == 3 and JEFE_PISO3_AIRE_SCENE != null:
+			var air_boss: CharacterBody2D = JEFE_PISO3_AIRE_SCENE.instantiate() as CharacterBody2D
 			if air_boss:
 				var half_w_px: float = maxf(280.0, float(int(room.get("w", 36))) * TILE_SIZE * 0.5 - 96.0)
 				var half_h_px: float = maxf(240.0, float(int(room.get("h", 36))) * TILE_SIZE * 0.5 - 96.0)
@@ -2667,11 +2614,11 @@ func _on_player_entered_room_trigger(coords: Vector2i) -> void:
 				air_boss.set("arena_half_size", Vector2(half_w_px, half_h_px))
 				world_y_sort.add_child(air_boss)
 				(rt["enemies"] as Array).append(air_boss)
-		elif rey_golem_scene != null:
-			var rey: Node2D = rey_golem_scene.instantiate() as Node2D
+		elif REY_GOLEM_DUMMY_SCENE != null:
+			var rey: ReyGolemDummy = REY_GOLEM_DUMMY_SCENE.instantiate() as ReyGolemDummy
 			if rey:
 				rey.position = center_w + Vector2(0.0, -80.0)
-				rey.set("arena_center", center_w)
+				rey.arena_center = center_w
 				world_y_sort.add_child(rey)
 				(rt["enemies"] as Array).append(rey)
 		_update_hud_banner_for_room(coords)
@@ -2821,15 +2768,14 @@ func _process_infested_pillars_in_room(coords: Vector2i, rt: Dictionary, delta: 
 		p_info["cooldown"] = cd
 
 		var p_pos: Vector2 = p_info["pos"] as Vector2
-		var acaro_scene: PackedScene = _load_scene_if_exists(ACARO_SCENE_PATH)
-		if acaro_scene != null and cd <= 0.0 and player.global_position.distance_to(p_pos) < INFESTED_PILLAR_TRIGGER_DIST:
+		if cd <= 0.0 and player.global_position.distance_to(p_pos) < INFESTED_PILLAR_TRIGGER_DIST:
 			var spawn_num: int = randi_range(1, 2)
 			for s_idx in range(spawn_num):
-				var acaro: AcaroEscoria = acaro_scene.instantiate() as AcaroEscoria
+				var acaro: AcaroEscoria = ACARO_SCENE.instantiate() as AcaroEscoria
 				if acaro:
 					var ang: float = randf_range(0.0, TAU)
-					var radial_off: Vector2 = Vector2.from_angle(ang) * randf_range(76.0, 92.0)
-					var s_pt: Vector2 = p_pos + radial_off
+					var offset: Vector2 = Vector2.from_angle(ang) * randf_range(76.0, 92.0)
+					var s_pt: Vector2 = p_pos + offset
 					if not _is_world_point_safe_for_spawn(room, s_pt, 96.0):
 						s_pt = p_pos + Vector2(0.0, 78.0)
 					acaro.position = s_pt
@@ -2870,11 +2816,10 @@ func _deactivate_all_infested_pillars(rt: Dictionary) -> void:
 
 
 func _spawn_trap_bonus_orbs(center_w: Vector2) -> void:
-	var orb_scene: PackedScene = _load_scene_if_exists(ORBE_SCENE_PATH)
-	if orb_scene == null:
+	if ORBE_SCENE == null:
 		return
 	for i in range(2):
-		var orb: OrbeCuracion = orb_scene.instantiate() as OrbeCuracion
+		var orb: OrbeCuracion = ORBE_SCENE.instantiate() as OrbeCuracion
 		if orb:
 			orb.global_position = center_w + Vector2(float(i * 42 - 21), 0.0)
 			orb.setup_from_enemy_damage(12.0)
@@ -2887,9 +2832,7 @@ func _check_boss_portal_crossing() -> void:
 	if player.global_position.distance_to(portal_node.global_position) <= 58.0:
 		GameState.save_player_state(player)
 		GameState.advance_to_next_floor()
-		var next_scene_path: String = GameState.get_scene_path_for_floor(GameState.current_floor)
-		if ResourceLoader.exists(next_scene_path):
-			get_tree().change_scene_to_file(next_scene_path)
+		get_tree().change_scene_to_file(GameState.get_scene_path_for_floor(GameState.current_floor))
 
 
 func _update_hud_banner_for_room(coords: Vector2i) -> void:
@@ -2945,7 +2888,7 @@ func _update_hud_banner_for_room(coords: Vector2i) -> void:
 # EVENTO SECRETO: REY SLIME — SUELO RESQUEBRAJADO, CAÍDA Y SALA ESPECIAL
 # ==============================================================================
 
-func _on_rey_slime_ritual_triggered(epicenter: Vector2, _triple_slime: Node2D, _giga_slime: Node2D, coords: Vector2i) -> void:
+func _on_rey_slime_ritual_triggered(epicenter: Vector2, _triple_slime: SlimeLiquido, _giga_slime: SlimeLiquido, coords: Vector2i) -> void:
 	if rey_slime_pit_helper == null or not is_instance_valid(rey_slime_pit_helper):
 		return
 	rey_slime_origin_room = coords

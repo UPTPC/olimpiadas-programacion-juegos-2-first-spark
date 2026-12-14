@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://jefe_piso_1/guardian_piso1.gd" id="1_guardian1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_coloso_feet"]
+radius = 30.0
+
+[node name="GuardianPiso1_JefeP1" type="CharacterBody2D"]
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_guardian1")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.52)
+polygon = PackedVector2Array(-42, 0, -30, -14, 0, -18, 30, -14, 42, 0, 30, 14, 0, 18, -30, 14)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="BasaltLegs" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.18, 0.19, 0.24, 1)
+polygon = PackedVector2Array(-26, -2, -8, -2, -6, -26, 6, -26, 8, -2, 26, -2, 24, -36, -24, -36)
+
+[node name="BasaltTorso" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.25, 0.27, 0.34, 1)
+polygon = PackedVector2Array(-32, -26, 32, -26, 40, -68, 22, -90, -22, -90, -40, -68)
+
+[node name="LeftPauldron" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.36, 0.34, 0.42, 1)
+polygon = PackedVector2Array(-48, -42, -22, -40, -20, -84, -44, -74)
+
+[node name="RightPauldron" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.36, 0.34, 0.42, 1)
+polygon = PackedVector2Array(22, -40, 48, -42, 44, -74, 20, -84)
+
+[node name="BasaltCore" type="Polygon2D" parent="BodyVisual"]
+color = Color(1, 0.62, 0.18, 1)
+polygon = PackedVector2Array(0, -72, 16, -52, 0, -32, -16, -52)
+
+[node name="VisorEyes" type="Polygon2D" parent="BodyVisual"]
+color = Color(1, 0.26, 0.18, 1)
+polygon = PackedVector2Array(-14, -78, 14, -78, 10, -72, -10, -72)
+
+[node name="BasaltCrest" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.95, 0.74, 0.22, 1)
+polygon = PackedVector2Array(-18, -90, -24, -108, -10, -98, 0, -114, 10, -98, 24, -108, 18, -90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_coloso_feet")

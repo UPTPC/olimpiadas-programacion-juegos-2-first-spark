@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://mobs_piso_1/esqueleto_hierro.gd" id="1_esqueleto"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_esq_feet"]
+radius = 12.0
+
+[node name="EsqueletoHierro_MobsP1" type="CharacterBody2D"]
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_esqueleto")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.42)
+polygon = PackedVector2Array(-14, 0, -10, -5, 0, -7, 10, -5, 14, 0, 10, 5, 0, 7, -10, 5)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+
+[node name="CorruptedAura" type="Polygon2D" parent="BodyVisual"]
+visible = false
+color = Color(0.88, 0.16, 0.48, 0.36)
+polygon = PackedVector2Array(-18, -2, -16, -42, 0, -58, 16, -42, 18, -2)
+
+[node name="LegsFrame" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.58, 0.64, 0.72, 1)
+polygon = PackedVector2Array(-9, -2, -5, -2, -4, -18, 4, -18, 5, -2, 9, -2, 7, -22, -7, -22)
+
+[node name="SteelRibs" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.796, 0.835, 0.882, 1)
+polygon = PackedVector2Array(-12, -18, 12, -18, 15, -36, -15, -36)
+
+[node name="RibSlits" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.18, 0.22, 0.3, 1)
+polygon = PackedVector2Array(-8, -23, 8, -23, 8, -26, -8, -26, -8, -29, 8, -29, 8, -32, -8, -32)
+
+[node name="Skull" type="Polygon2D" parent="BodyVisual"]
+color = Color(0.796, 0.835, 0.882, 1)
+polygon = PackedVector2Array(-9, -36, 9, -36, 10, -47, 0, -52, -10, -47)
+
+[node name="IceEyes" type="Polygon2D" parent="BodyVisual"]
+position = Vector2(0, -42)
+color = Color(0.22, 0.74, 0.98, 1)
+polygon = PackedVector2Array(-6, -2, -2, -2, -2, 2, 2, 2, 2, -2, 6, -2, 6, 2, -6, 2)
+
+[node name="SwordPivot" type="Node2D" parent="."]
+position = Vector2(0, -24)
+
+[node name="GreatSword" type="Polygon2D" parent="SwordPivot"]
+color = Color(0.88, 0.92, 0.96, 1)
+polygon = PackedVector2Array(6, -3, 38, -4, 46, 0, 38, 4, 6, 3, 6, 9, 3, 9, 3, -9, 6, -9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_esq_feet")

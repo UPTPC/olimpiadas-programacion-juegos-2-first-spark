@@ -10,7 +10,7 @@ signal boss_defeated(boss: ReyGolemDummy)
 
 const LLAVE_SCENE: PackedScene = preload("res://scenes/llave_sala.tscn")
 # [PRUEBA TEMPORAL] Spritesheet extraído de assets/raw_gifs/WhatsApp Video 2026-12-03 at 4.02.39 PM.mp4 (video_1.mp4)
-const TEMP_VIDEO1_SHEET_PATH: String = "res://assets/sprites/golem_video1_temp_sheet.png"
+const TEMP_VIDEO1_SHEET_PATH: String = "res://assets/sprites/piso 1/golem_normal/golem_video1_temp_sheet.png"
 const TEMP_VIDEO1_FRAMES: int = 8
 
 @export var entity_rank: String = "Épico"

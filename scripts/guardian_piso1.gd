@@ -30,7 +30,7 @@ const LLAVE_SCENE: PackedScene = preload("res://scenes/llave_sala.tscn")
 const ORBE_SCENE: PackedScene = preload("res://scenes/orbe_curacion.tscn")
 const ACARO_ESCORIA_SCENE: PackedScene = preload("res://scenes/acaro_escoria.tscn")
 const SHADOW_FX_SCRIPT: GDScript = preload("res://scripts/serafin_shadow_fx.gd")
-const TEMP_VIDEO1_SHEET_PATH: String = "res://assets/sprites/golem_video1_temp_sheet.png"
+const TEMP_VIDEO1_SHEET_PATH: String = "res://assets/sprites/piso 1/golem_normal/golem_video1_temp_sheet.png"
 const TEMP_VIDEO1_FRAMES: int = 8
 
 # Multiplicador global de velocidad de ejecución (+25%: duraciones / 1.25, velocidades * 1.25)

@@ -26,7 +26,7 @@ const STAMINA_LOCK_DURATION: float = 0.75
 const BLACK_FLASH_MAX_DIST: float = 220.0
 const BLACK_FLASH_TRAIL_DURATION: float = 1.6
 const ABYSS_RECALL_DURATION: float = 2.0
-const ATTACK_BASE_FPS: float = 42.0 # Al 200% de Vel. Ataque -> 84 FPS (~0.36s para los 30 frames)
+const ATTACK_BASE_FPS: float = 12.5 # Al 200% de Vel. Ataque -> 25 FPS (~0.36s para los 9 frames)
 
 # Constantes de Estados Alterados (Charcos de Slimes del Piso 2)
 const SLIME_MANA_DRAIN_RATE: float = 10.0         # 10 maná/s dentro y al salir (15 maná totales en 1.5s)
@@ -1876,8 +1876,7 @@ func _setup_animated_sprite() -> void:
 	# 3. Cargar los 8 canales de ATTACK dedicados sin bucle (loop = false) y sincronizados con VEL. ATQ (200%)
 	var atk_fps: float = ATTACK_BASE_FPS * maxf(0.1, attack_speed_multiplier)
 	for atk_key: String in ATTACK_SHEETS.keys():
-		var expected_frames: int = 30 if (atk_key == "east" or atk_key == "west") else 0
-		_add_sheet_clip(frames, StringName("attack_" + atk_key), str(ATTACK_SHEETS[atk_key]), expected_frames, atk_fps, false)
+		_add_sheet_clip(frames, StringName("attack_" + atk_key), str(ATTACK_SHEETS[atk_key]), 9, atk_fps, false)
 
 	# 4. Cargar canales de DEATH dedicados sin bucle (loop = false) y prioridad máxima
 	for death_key: String in DEATH_SHEETS.keys():

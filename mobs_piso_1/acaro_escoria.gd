@@ -40,6 +40,18 @@ const INTERCEPT_PREDICTION_TIME: float = 0.22
 const INTERCEPT_MAX_LEAD_PX: float = 42.0
 const INTERCEPT_PERP_OFFSET: float = 46.0
 const LOS_MEMORY_DURATION: float = 2.2
+const ESCORIA_8DIR_BASE_DIR: String = "res://assets/sprites/piso 1/acaro_escoria"
+const ESCORIA_8DIR_NAMES: Array[String] = [
+	"east", "south_east", "south", "south_west",
+	"west", "north_west", "north", "north_east"
+]
+
+@export_group("Animaciones 8 Direcciones (Escoria)")
+@export var use_escoria_8dir_sprites: bool = true
+@export var escoria_8dir_scale: Vector2 = Vector2(0.16, 0.16)
+@export var escoria_8dir_offset: Vector2 = Vector2(0.0, -14.0)
+@export var escoria_walk_fps: float = 10.0
+@export var escoria_idle_fps: float = 8.0
 
 static var pack_role_counter: int = 0
 
@@ -94,6 +106,7 @@ var burrow_ignored_bodies: Array[PhysicsBody2D] = []
 # Rol en la manada: ~50% Grupo Perseguidor (false), ~50% Grupo Interceptor / Flanqueador (true)
 var is_flanker: bool = false
 var flank_side_sign: float = 1.0
+var escoria_8dir_sprite: AnimatedSprite2D = null
 
 @onready var body_visual: Node2D = $BodyVisual
 @onready var carapace: Polygon2D = $BodyVisual/Carapace
@@ -116,6 +129,72 @@ func _ready() -> void:
 	flank_side_sign = 1.0 if (int(floor(float(role_idx) / 2.0)) % 2 == 0) else -1.0
 
 	_pick_new_patrol_target()
+	_setup_escoria_8dir_sprite()
+
+
+func _setup_escoria_8dir_sprite() -> void:
+	if not use_escoria_8dir_sprites or body_visual == null:
+		return
+	var frames: SpriteFrames = SpriteFrames.new()
+	var loaded_any: bool = false
+	var categories: Array[Dictionary] = [
+		{"prefix": "walk", "loop": true, "fps": escoria_walk_fps, "fallback_frames": 8},
+		{"prefix": "idle", "loop": true, "fps": escoria_idle_fps, "fallback_frames": 8}
+	]
+
+	for cat: Dictionary in categories:
+		var prefix: String = str(cat["prefix"])
+		var is_loop: bool = bool(cat["loop"])
+		var fps_val: float = float(cat["fps"])
+		var fallback_n: int = int(cat["fallback_frames"])
+		for dir_name: String in ESCORIA_8DIR_NAMES:
+			var sheet_path: String = "%s/%s_%s.png" % [ESCORIA_8DIR_BASE_DIR, prefix, dir_name]
+			if not ResourceLoader.exists(sheet_path):
+				continue
+			var tex: Texture2D = load(sheet_path) as Texture2D
+			if tex == null:
+				continue
+			var tex_sz: Vector2 = tex.get_size()
+			var frame_count: int = fallback_n
+			if tex_sz.y > 1.0:
+				frame_count = maxi(1, int(round(tex_sz.x / tex_sz.y)))
+			var fw: float = tex_sz.x / float(frame_count)
+			var fh: float = tex_sz.y
+			var anim_name: StringName = StringName("%s_%s" % [prefix, dir_name])
+			frames.add_animation(anim_name)
+			frames.set_animation_speed(anim_name, fps_val)
+			frames.set_animation_loop(anim_name, is_loop)
+			for i in range(frame_count):
+				var atlas: AtlasTexture = AtlasTexture.new()
+				atlas.atlas = tex
+				atlas.region = Rect2(float(i) * fw, 0.0, fw, fh)
+				frames.add_frame(anim_name, atlas)
+			loaded_any = true
+
+	if not loaded_any:
+		return
+
+	escoria_8dir_sprite = AnimatedSprite2D.new()
+	escoria_8dir_sprite.name = "Escoria8DirSprite"
+	escoria_8dir_sprite.sprite_frames = frames
+	escoria_8dir_sprite.centered = true
+	escoria_8dir_sprite.position = escoria_8dir_offset
+	escoria_8dir_sprite.scale = escoria_8dir_scale
+	escoria_8dir_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	body_visual.add_child(escoria_8dir_sprite)
+	if frames.has_animation(&"idle_south"):
+		escoria_8dir_sprite.play(&"idle_south")
+
+	for child in body_visual.get_children():
+		if child != escoria_8dir_sprite and child is CanvasItem:
+			(child as CanvasItem).visible = false
+
+
+func _dir_to_8dir_name(dir: Vector2) -> String:
+	if dir.length_squared() < 0.0001:
+		return "south"
+	var sector: int = posmod(int(round(dir.angle() / (PI * 0.25))), 8)
+	return ESCORIA_8DIR_NAMES[sector]
 
 
 func _exit_tree() -> void:
@@ -626,6 +705,17 @@ func _update_orientation_25d() -> void:
 		body_visual.modulate = Color(0.55, 0.95, 1.0, 0.85)
 	else:
 		body_visual.modulate = Color.WHITE
+
+	if escoria_8dir_sprite != null and escoria_8dir_sprite.sprite_frames != null:
+		var dir_name: String = _dir_to_8dir_name(facing_direction)
+		var is_moving: bool = velocity.length_squared() > 16.0 or current_state == State.EMBESTIDA
+		var prefix: String = "walk" if is_moving else "idle"
+		var target_anim: StringName = StringName("%s_%s" % [prefix, dir_name])
+		if escoria_8dir_sprite.sprite_frames.has_animation(target_anim):
+			if escoria_8dir_sprite.animation != target_anim or not escoria_8dir_sprite.is_playing():
+				escoria_8dir_sprite.play(target_anim)
+			escoria_8dir_sprite.speed_scale = 1.35 if current_state == State.EMBESTIDA else 1.0
+		return
 
 	var norm_dir: Vector2 = facing_direction.normalized()
 	if mandibles:

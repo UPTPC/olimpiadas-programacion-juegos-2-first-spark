@@ -63,7 +63,21 @@ var avoid_side_sign: float = 1.0
 var avoid_commit_timer: float = 0.0
 var speed_trail: Array[Dictionary] = []
 
+const NYX_8DIR_BASE_DIR: String = "res://assets/sprites/piso 1/nyx"
+const NYX_8DIR_NAMES: Array[String] = [
+	"east", "south_east", "south", "south_west",
+	"west", "north_west", "north", "north_east"
+]
+
+@export_group("Animaciones 8 Direcciones (Nyx)")
+@export var use_nyx_8dir_sprites: bool = true
+@export var nyx_8dir_scale: Vector2 = Vector2(1.05, 1.05)
+@export var nyx_8dir_offset: Vector2 = Vector2(0.0, -22.0)
+@export var nyx_walk_fps: float = 10.0
+@export var nyx_idle_fps: float = 8.0
+
 @onready var body_visual: Node2D = $BodyVisual
+var nyx_8dir_sprite: AnimatedSprite2D = null
 @onready var lantern_light: PointLight2D = get_node_or_null("LanternLight") as PointLight2D
 
 
@@ -75,6 +89,72 @@ func _ready() -> void:
 	spawn_position = global_position
 	_pick_patrol_target()
 	_setup_lantern_aura_light()
+	_setup_nyx_8dir_sprite()
+
+
+func _setup_nyx_8dir_sprite() -> void:
+	if not use_nyx_8dir_sprites or body_visual == null:
+		return
+	var frames: SpriteFrames = SpriteFrames.new()
+	var loaded_any: bool = false
+	var categories: Array[Dictionary] = [
+		{"prefix": "walk", "loop": true, "fps": nyx_walk_fps, "fallback_frames": 8},
+		{"prefix": "idle", "loop": true, "fps": nyx_idle_fps, "fallback_frames": 8}
+	]
+
+	for cat: Dictionary in categories:
+		var prefix: String = str(cat["prefix"])
+		var is_loop: bool = bool(cat["loop"])
+		var fps_val: float = float(cat["fps"])
+		var fallback_n: int = int(cat["fallback_frames"])
+		for dir_name: String in NYX_8DIR_NAMES:
+			var sheet_path: String = "%s/%s_%s.png" % [NYX_8DIR_BASE_DIR, prefix, dir_name]
+			if not ResourceLoader.exists(sheet_path):
+				continue
+			var tex: Texture2D = load(sheet_path) as Texture2D
+			if tex == null:
+				continue
+			var tex_sz: Vector2 = tex.get_size()
+			var frame_count: int = fallback_n
+			if tex_sz.y > 1.0:
+				frame_count = maxi(1, int(round(tex_sz.x / tex_sz.y)))
+			var fw: float = tex_sz.x / float(frame_count)
+			var fh: float = tex_sz.y
+			var anim_name: StringName = StringName("%s_%s" % [prefix, dir_name])
+			frames.add_animation(anim_name)
+			frames.set_animation_speed(anim_name, fps_val)
+			frames.set_animation_loop(anim_name, is_loop)
+			for i in range(frame_count):
+				var atlas: AtlasTexture = AtlasTexture.new()
+				atlas.atlas = tex
+				atlas.region = Rect2(float(i) * fw, 0.0, fw, fh)
+				frames.add_frame(anim_name, atlas)
+			loaded_any = true
+
+	if not loaded_any:
+		return
+
+	nyx_8dir_sprite = AnimatedSprite2D.new()
+	nyx_8dir_sprite.name = "Nyx8DirSprite"
+	nyx_8dir_sprite.sprite_frames = frames
+	nyx_8dir_sprite.centered = true
+	nyx_8dir_sprite.position = nyx_8dir_offset
+	nyx_8dir_sprite.scale = nyx_8dir_scale
+	nyx_8dir_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	body_visual.add_child(nyx_8dir_sprite)
+	if frames.has_animation(&"idle_south"):
+		nyx_8dir_sprite.play(&"idle_south")
+
+	for child in body_visual.get_children():
+		if child != nyx_8dir_sprite and child is CanvasItem:
+			(child as CanvasItem).visible = false
+
+
+func _dir_to_8dir_name(dir: Vector2) -> String:
+	if dir.length_squared() < 0.0001:
+		return "south"
+	var sector: int = posmod(int(round(dir.angle() / (PI * 0.25))), 8)
+	return NYX_8DIR_NAMES[sector]
 
 
 func configure_nyx(elev: int = 0, hp_mult: float = 1.0) -> void:
@@ -399,6 +479,15 @@ func _update_visuals() -> void:
 	else:
 		body_visual.modulate = Color.WHITE
 
+	if nyx_8dir_sprite != null and nyx_8dir_sprite.sprite_frames != null:
+		var dir_name: String = _dir_to_8dir_name(facing_direction)
+		var is_moving: bool = velocity.length_squared() > 16.0
+		var prefix: String = "walk" if is_moving else "idle"
+		var target_anim: StringName = StringName("%s_%s" % [prefix, dir_name])
+		if nyx_8dir_sprite.sprite_frames.has_animation(target_anim):
+			if nyx_8dir_sprite.animation != target_anim or not nyx_8dir_sprite.is_playing():
+				nyx_8dir_sprite.play(target_anim)
+
 
 func take_damage(amount: float, attacker_pos: Vector2, _is_ultimate: bool = false, _is_parry_reflect: bool = false) -> Dictionary:
 	if current_health <= 0.0:
@@ -463,6 +552,9 @@ func _draw() -> void:
 
 	# Sombra
 	draw_circle(Vector2(0.0, 4.0), 15.0, Color(0.02, 0.08, 0.05, 0.48))
+
+	if nyx_8dir_sprite != null:
+		return
 
 	# Cola veloz equilibradora estilo XLR8 con franjas esmeralda
 	var tail_pts: PackedVector2Array = PackedVector2Array([

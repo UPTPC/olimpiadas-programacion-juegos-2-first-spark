@@ -22,10 +22,10 @@ const LLAVE_SCENE: PackedScene = preload("res://scenes/llave_sala.tscn")
 const ORBE_SCENE: PackedScene = preload("res://scenes/orbe_curacion.tscn")
 const KNOCKBACK_FORCE: float = 85.0
 # [PRUEBA TEMPORAL] Spritesheet extraído de assets/raw_gifs/WhatsApp Video 2026-12-03 at 4.02.39 PM.mp4 (video_1.mp4)
-const TEMP_VIDEO1_SHEET_PATH: String = "res://assets/sprites/golem_video1_temp_sheet.png"
+const TEMP_VIDEO1_SHEET_PATH: String = "res://assets/sprites/piso 1/golem_normal/golem_video1_temp_sheet.png"
 const TEMP_VIDEO1_FRAMES: int = 8
 # Animaciones oficiales en 8 direcciones extraídas sin fondo negro desde assets/raw_gifs/golen animatio/
-const GOLEM_8DIR_BASE_DIR: String = "res://assets/sprites/golem_normal"
+const GOLEM_8DIR_BASE_DIR: String = "res://assets/sprites/piso 1/golem_normal"
 const GOLEM_8DIR_NAMES: Array[String] = [
 	"east", "south_east", "south", "south_west",
 	"west", "north_west", "north", "north_east"
